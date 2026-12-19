@@ -1763,16 +1763,17 @@ async function toggleCables() {
   if (!cablesLoaded) {
     if (btn) btn.textContent = "CABLES: LOADING...";
     try {
-      const [cablesRes, landingRes] = await Promise.all([
-        fetch("https://www.submarinecablemap.com/api/v3/cable/cable-geo.json"),
-        fetch("https://www.submarinecablemap.com/api/v3/landing-point/landing-point-geo.json")
-      ]);
+         try {
+      const res = await fetch(`${API_URL}?mode=cables`);
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
 
-      const cablesGeo = await cablesRes.json();
-      const landingGeo = await landingRes.json();
+      const cablesGeo = data.cables;
+      const landingGeo = data.landings;
 
-      // 1. Cable routes
+      // 1. Cable routes (keep everything below here the same)
       L.geoJSON(cablesGeo, {
+
         style: (feature) => ({
           color: (feature.properties && feature.properties.color) || "#38bdf8",
           weight: 1.4,
