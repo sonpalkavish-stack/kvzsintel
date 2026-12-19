@@ -874,6 +874,64 @@ document.getElementById('milRegionSelect').addEventListener('change', (e) => {
 
 loadMilAircraft();
 setInterval(loadMilAircraft, 3 * 60 * 1000); // auto-refresh every 3 min (stays under 500 req/day)
+ const outageLayer = L.layerGroup().addTo(map);
+
+  const COUNTRY_COORDS = {
+    US: [39.8, -98.6], GB: [54.0, -2.0], FR: [46.2, 2.2], DE: [51.2, 10.4],
+    RU: [61.5, 105.3], UA: [48.4, 31.2], IR: [32.4, 53.7], IL: [31.0, 34.9],
+    LB: [33.9, 35.9], SY: [34.8, 39.0], IQ: [33.2, 43.7], YE: [15.6, 48.5],
+    SD: [12.9, 30.2], EG: [26.8, 30.8], IN: [20.6, 78.9], PK: [30.4, 69.3],
+    BD: [23.7, 90.4], MM: [21.9, 96.0], CN: [35.9, 104.2], TW: [23.7, 121.0],
+    JP: [36.2, 138.3], KR: [35.9, 127.8], KP: [40.3, 127.5], PH: [12.9, 121.8],
+    ID: [-0.8, 113.9], AU: [-25.3, 133.8], BR: [-14.2, -51.9], VE: [6.4, -66.6],
+    CU: [21.5, -77.8], NG: [9.1, 8.7], ET: [9.1, 40.5], KE: [-0.0, 37.9],
+    ZA: [-30.6, 22.9], TR: [39.0, 35.2], SA: [23.9, 45.1], AE: [23.4, 53.8],
+    PL: [51.9, 19.1], ES: [40.5, -3.7], IT: [41.9, 12.6], PT: [39.4, -8.2]
+  };
+
+  async function loadInternetOutages() {
+    try {
+      // Replace YOUR_APPS_SCRIPT_URL with your real Web App URL
+      const res = await fetch('YOUR_APPS_SCRIPT_URL?mode=outages');
+      const data = await res.json();
+      outageLayer.clearLayers();
+
+      (data.outages || []).forEach(o => {
+        const code = (o.locations && o.locations[0]) ? o.locations[0].toUpperCase() : null;
+        const coords = code ? COUNTRY_COORDS[code] : null;
+        if (!coords) return;
+
+        const isActive = !o.endDate;
+        const color = isActive ? '#a855f7' : '#64748b'; // Purple = active, slate = resolved
+
+        L.circleMarker(coords, {
+          radius: o.type === 'NATIONWIDE' ? 11 : 7,
+          color,
+          fillColor: color,
+          fillOpacity: isActive ? 0.55 : 0.25,
+          weight: isActive ? 2 : 1
+        })
+        .bindPopup(`
+          <div style="font-family:monospace;font-size:12px;line-height:1.45;">
+            <b style="color:${color};">${isActive ? 'ACTIVE' : 'RESOLVED'} OUTAGE (${code})</b><br>
+            <b>Type:</b> ${o.type} | <b>Cause:</b> ${o.cause}<br>
+            ${o.scope ? `<b>Scope:</b> ${o.scope}<br>` : ''}
+            ${o.description}<br>
+            <b>Start:</b> ${new Date(o.startDate).toUTCString()}<br>
+            ${o.linkedUrl ? `<a href="${o.linkedUrl}" target="_blank" style="color:#38bdf8;">Cloudflare Radar ↗</a>` : ''}
+          </div>
+        `)
+        .addTo(outageLayer);
+      });
+    } catch (err) {
+      console.error('Outages load failed:', err);
+    }
+  }
+
+  loadInternetOutages();
+  setInterval(loadInternetOutages, 10 * 60 * 1000); // refresh every 10 min
+
+
 
 // === LIVE LAYER: USGS M4.5+ Earthquakes (Past 24H) ===
 const quakeLayer = L.layerGroup().addTo(map);
