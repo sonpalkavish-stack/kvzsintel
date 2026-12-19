@@ -174,11 +174,15 @@
       render();
     }
 
-    async function loadData() {
+      async function loadData() {
       try {
-        const res = await fetch(API_URL);
-        allArticles = await res.json();
+        const res = await fetch(API_URL, { redirect: "follow" });
+        const data = await res.json();
+        allArticles = Array.isArray(data) ? data : [];
+        allArticles.sort((a, b) => new Date(b.publishedAt || b.importedAt) - new Date(a.publishedAt || a.importedAt));
+        console.log("Loaded articles:", allArticles.length);
         render();
+
       } catch (err) {
         document.getElementById("feed").innerHTML =
           '<div class="loading">Could not load feed. Make sure your Web App URL is pasted correctly and deployed as "Anyone".</div>';
@@ -269,7 +273,10 @@
     document.getElementById("categoryFilter").addEventListener("change", render);
     document.getElementById("confidenceFilter").addEventListener("change", render);
 
-    loadData();
+loadData();
+// Auto-refresh live data every 10 minutes (600,000 ms)
+setInterval(loadData, 600000);
+
   </script>
 </body>
 </html>
