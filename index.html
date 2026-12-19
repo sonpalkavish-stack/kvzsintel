@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KvZsIntel — Live Geopolitical & Economic Intelligence</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0f1c;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; color: #38bdf8; }
+    .brand span { color: #f8fafc; font-weight: 400; font-size: 0.9rem; margin-left: 8px; opacity: 0.7; }
+    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    select, button {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button:hover, select:hover { border-color: #38bdf8; }
+    .main { display: flex; flex: 1; overflow: hidden; }
+    #map { flex: 1; height: 100%; background: #0a0f1c; }
+    #sidebar {
+      width: 390px;
+      max-width: 100%;
+      background: #0f172a;
+      border-left: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sidebar-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #feed { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: #38bdf8; }
+    .card-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.72rem; }
+    .badge { padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+    .badge-geo { background: #1d4ed8; color: #dbeafe; }
+    .badge-eco { background: #047857; color: #d1fae5; }
+    .badge-high { background: #15803d; color: #dcfce7; }
+    .badge-med { background: #b45309; color: #fef3c7; }
+    .badge-low { background: #991b1b; color: #fee2e2; }
+    .badge-tier { background: #334155; color: #cbd5e1; }
+    .card h3 { font-size: 0.92rem; line-height: 1.35; margin-bottom: 6px; }
+    .card h3 a { color: #f8fafc; text-decoration: none; }
+    .card h3 a:hover { color: #38bdf8; }
+    .card p { font-size: 0.8rem; color: #94a3b8; line-height: 1.4; margin-bottom: 6px; }
+    .card-footer { font-size: 0.72rem; color: #64748b; display: flex; justify-content: space-between; }
+    .loading { padding: 20px; text-align: center; color: #64748b; font-size: 0.9rem; }
+    @media (max-width: 768px) {
+      .main { flex-direction: column; }
+      #map { height: 50%; }
+      #sidebar { width: 100%; height: 50%; border-left: none; border-top: 1px solid #1e293b; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">KvZsIntel <span>Live Geopolitical & Economic Map</span></div>
+    <div class="controls">
+      <select id="categoryFilter">
+        <option value="ALL">All Topics</option>
+        <option value="Geopolitics">Geopolitics</option>
+        <option value="Economics">Economics</option>
+      </select>
+      <select id="confidenceFilter">
+        <option value="ALL">All Confidence</option>
+        <option value="High">High Confidence</option>
+        <option value="Medium">Medium Confidence</option>
+        <option value="Low">Low / Needs Review</option>
+      </select>
+      <button onclick="resetView()">Reset to India</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div id="map"></div>
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <span id="panelTitle">Latest Global Briefs</span>
+        <span id="articleCount">Loading...</span>
+      </div>
+      <div id="feed"><div class="loading">Fetching live intelligence from Sheet...</div></div>
+    </div>
+  </div>
+
+  <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const API_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+    // Built-in coordinates for key geopolitical nations (centered on India)
+    const COUNTRY_COORDS = {
+      "India": [20.59, 78.96], "China": [35.86, 104.19], "Pakistan": [30.37, 69.34],
+      "Bangladesh": [23.68, 90.35], "Sri Lanka": [7.87, 80.77], "Nepal": [28.39, 84.12],
+      "Bhutan": [27.51, 90.43], "Maldives": [3.20, 73.22], "Myanmar": [21.91, 95.95],
+      "Afghanistan": [33.93, 67.71], "Iran": [32.42, 53.68], "Iraq": [33.22, 43.67],
+      "Israel": [31.04, 34.85], "Palestine": [31.95, 35.23], "Lebanon": [33.85, 35.86],
+      "Syria": [34.80, 38.99], "Jordan": [30.58, 36.23], "Saudi Arabia": [23.88, 45.07],
+      "United Arab Emirates": [23.42, 53.84], "Qatar": [25.35, 51.18], "Oman": [21.51, 55.92],
+      "Yemen": [15.55, 48.51], "Turkey": [38.96, 35.24], "Egypt": [26.82, 30.80],
+      "Russia": [61.52, 105.31], "Ukraine": [48.37, 31.16], "United Kingdom": [55.37, -3.43],
+      "France": [46.22, 2.21], "Germany": [51.16, 10.45], "Italy": [41.87, 12.56],
+      "Spain": [40.46, -3.74], "Poland": [51.91, 19.14], "Cyprus": [35.12, 33.42],
+      "United States": [37.09, -95.71], "Canada": [56.13, -106.34], "Mexico": [23.63, -102.55],
+      "Brazil": [-14.23, -51.92], "Argentina": [-38.41, -63.61], "Venezuela": [6.42, -66.58],
+      "Japan": [36.20, 138.25], "South Korea": [35.90, 127.76], "North Korea": [40.33, 127.51],
+      "Taiwan": [23.69, 120.96], "Philippines": [12.87, 121.77], "Vietnam": [14.05, 108.27],
+      "Indonesia": [-0.78, 113.92], "Malaysia": [4.21, 101.97], "Singapore": [1.35, 103.81],
+      "Thailand": [15.87, 100.99], "Australia": [-25.27, 133.77], "New Zealand": [-40.90, 174.88],
+      "South Africa": [-30.55, 22.93], "Nigeria": [9.08, 8.67], "Kenya": [-0.02, 37.90],
+      "Ethiopia": [9.14, 40.48], "Sudan": [12.86, 30.21], "Libya": [26.33, 17.22],
+      "Morocco": [31.79, -7.09], "Algeria": [28.03, 1.65], "Kazakhstan": [48.01, 66.92],
+      "Uzbekistan": [41.37, 64.58], "Azerbaijan": [40.14, 47.57], "Armenia": [40.06, 45.03],
+      "Georgia": [42.31, 43.35], "Greece": [39.07, 21.82], "Sweden": [60.12, 18.64],
+      "Norway": [60.47, 8.46], "Finland": [61.92, 25.74], "Denmark": [56.26, 9.50],
+      "Netherlands": [52.13, 5.29], "Belgium": [50.50, 4.46], "Switzerland": [46.81, 8.22],
+      "Hong Kong": [22.31, 114.16], "Kosovo": [42.60, 20.90], "Somalia": [5.15, 46.19]
+    };
+
+    const map = L.map("map", { zoomControl: true }).setView([22, 78], 3);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      maxZoom: 18
+    }).addTo(map);
+
+    const markerLayer = L.layerGroup().addTo(map);
+    let allArticles = [];
+    let selectedCountry = null;
+
+    function resetView() {
+      selectedCountry = null;
+      map.setView([22, 78], 3);
+      render();
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(API_URL);
+        allArticles = await res.json();
+        render();
+      } catch (err) {
+        document.getElementById("feed").innerHTML =
+          '<div class="loading">Could not load feed. Make sure your Web App URL is pasted correctly and deployed as "Anyone".</div>';
+        document.getElementById("articleCount").textContent = "Error";
+      }
+    }
+
+    function render() {
+      const cat = document.getElementById("categoryFilter").value;
+      const conf = document.getElementById("confidenceFilter").value;
+
+      const filtered = allArticles.filter(a => {
+        if (cat !== "ALL" && a.category !== cat) return false;
+        if (conf !== "ALL" && a.confidence !== conf) return false;
+        return true;
+      });
+
+      // Group articles by country
+      const countryCounts = {};
+      filtered.forEach(a => {
+        a.countries.forEach(c => {
+          if (c !== "Not identified" && COUNTRY_COORDS[c]) {
+            countryCounts[c] = (countryCounts[c] || 0) + 1;
+          }
+        });
+      });
+
+      // Draw glowing markers
+      markerLayer.clearLayers();
+      Object.entries(countryCounts).forEach(([country, count]) => {
+        const isIndia = country === "India";
+        const isSelected = selectedCountry === country;
+        const radius = Math.min(6 + count * 2, 22);
+
+        const circle = L.circleMarker(COUNTRY_COORDS[country], {
+          radius: radius,
+          fillColor: isSelected ? "#f59e0b" : (isIndia ? "#38bdf8" : "#ef4444"),
+          color: isSelected ? "#fde68a" : (isIndia ? "#bae6fd" : "#fca5a5"),
+          weight: isSelected ? 3 : 1.5,
+          opacity: 0.9,
+          fillOpacity: 0.65
+        }).addTo(markerLayer);
+
+        circle.bindTooltip(`<b>${country}</b>: ${count} alert(s)`, { direction: "top" });
+        circle.on("click", () => {
+          selectedCountry = country;
+          render();
+        });
+      });
+
+      // Update sidebar feed
+      const displayed = selectedCountry
+        ? filtered.filter(a => a.countries.includes(selectedCountry))
+        : filtered;
+
+      document.getElementById("panelTitle").textContent = selectedCountry
+        ? `${selectedCountry} — Intelligence Briefs`
+        : "Latest Global Briefs";
+      document.getElementById("articleCount").textContent = `${displayed.length} stories`;
+
+      const feedEl = document.getElementById("feed");
+      if (displayed.length === 0) {
+        feedEl.innerHTML = '<div class="loading">No matching articles found.</div>';
+        return;
+      }
+
+      feedEl.innerHTML = displayed.map(a => {
+        const catClass = a.category === "Economics" ? "badge-eco" : "badge-geo";
+        const confClass = a.confidence === "High" ? "badge-high" : (a.confidence === "Medium" ? "badge-med" : "badge-low");
+        return `
+          <div class="card">
+            <div class="card-meta">
+              <span class="badge ${catClass}">${a.category}</span>
+              <span class="badge ${confClass}">${a.confidence}</span>
+              <span class="badge badge-tier">${a.tier}</span>
+            </div>
+            <h3><a href="${a.url}" target="_blank" rel="noopener">${a.headline}</a></h3>
+            <p>${a.summary}</p>
+            <div class="card-footer">
+              <span>${a.source}</span>
+              <span>${a.countries.join(", ")}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("categoryFilter").addEventListener("change", render);
+    document.getElementById("confidenceFilter").addEventListener("change", render);
+
+    loadData();
+  </script>
+</body>
+</html>
