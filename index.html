@@ -951,6 +951,8 @@
   <header>
     <div class="brand">KvZsIntel <span>Live Geopolitical & Economic Map</span></div>
     <div class="controls">
+      <button id="cables-btn" onclick="toggleCables()">CABLES: OFF</button>
+
       <button id="toggleChokeBtn" class="choke-toggle-btn off" onclick="toggleChokepoints()">⚓ CHOKEPOINTS: OFF</button>
 
       <button id="toggleAlarmsBtn" class="alert-toggle-btn" onclick="toggleAlarms()">⚠ ALERTS: ON</button>
@@ -1738,6 +1740,93 @@ const catClass =
       setTimeout(() => map.invalidateSize(), 250);
     });
 
+// === STATIC GEOJSON LAYER: Global Subsea Fiber Cables (TeleGeography v3) ===
+const cablesLayer = L.layerGroup();
+let cablesLoaded = false;
+let cablesVisible = false;
+
+async function toggleCables() {
+  const btn = document.getElementById("cables-btn");
+  cablesVisible = !cablesVisible;
+
+  if (btn) {
+    btn.textContent = cablesVisible ? "CABLES: ON" : "CABLES: OFF";
+    btn.style.borderColor = cablesVisible ? "#38bdf8" : "";
+    btn.style.color = cablesVisible ? "#38bdf8" : "";
+  }
+
+  if (!cablesVisible) {
+    map.removeLayer(cablesLayer);
+    return;
+  }
+
+  if (!cablesLoaded) {
+    if (btn) btn.textContent = "CABLES: LOADING...";
+    try {
+      const [cablesRes, landingRes] = await Promise.all([
+        fetch("https://www.submarinecablemap.com/api/v3/cable/cable-geo.json"),
+        fetch("https://www.submarinecablemap.com/api/v3/landing-point/landing-point-geo.json")
+      ]);
+
+      const cablesGeo = await cablesRes.json();
+      const landingGeo = await landingRes.json();
+
+      // 1. Cable routes
+      L.geoJSON(cablesGeo, {
+        style: (feature) => ({
+          color: (feature.properties && feature.properties.color) || "#38bdf8",
+          weight: 1.4,
+          opacity: 0.72
+        }),
+        onEachFeature: (feature, layer) => {
+          const p = feature.properties || {};
+          const name = p.name || "Subsea Cable";
+          const slug = p.id || "";
+          const infoUrl = slug
+            ? `https://www.submarinecablemap.com/submarine-cable/${slug}`
+            : "https://www.submarinecablemap.com/";
+
+          layer.bindTooltip(`<b>${name}</b>`, { sticky: true });
+          layer.bindPopup(`
+            <div style="font-family:monospace;font-size:12px;line-height:1.45;min-width:190px;">
+              <b style="color:#38bdf8;">🌐 ${name}</b><br>
+              <a href="${infoUrl}" target="_blank" style="color:#94a3b8;">View full specs on TeleGeography ↗</a>
+            </div>
+          `);
+
+          layer.on("mouseover", () => layer.setStyle({ weight: 3.2, opacity: 1 }));
+          layer.on("mouseout", () => layer.setStyle({ weight: 1.4, opacity: 0.72 }));
+        }
+      }).addTo(cablesLayer);
+
+      // 2. Landing stations (tiny subtle dots so they don't clutter)
+      L.geoJSON(landingGeo, {
+        pointToLayer: (feature, latlng) =>
+          L.circleMarker(latlng, {
+            radius: 2.5,
+            color: "#0f172a",
+            weight: 0.8,
+            fillColor: "#38bdf8",
+            fillOpacity: 0.85
+          }),
+        onEachFeature: (feature, layer) => {
+          const name = (feature.properties && feature.properties.name) || "Landing Station";
+          layer.bindTooltip(`Landing: ${name}`);
+        }
+      }).addTo(cablesLayer);
+
+      cablesLoaded = true;
+    } catch (err) {
+      console.error("Failed to load subsea cables:", err);
+      if (btn) btn.textContent = "CABLES: ERR";
+      cablesVisible = false;
+      return;
+    }
+    if (btn) btn.textContent = "CABLES: ON";
+  }
+
+  cablesLayer.addTo(map);
+}
 
   </script>
   
