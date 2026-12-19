@@ -763,6 +763,11 @@ allArticles = list; // <-- keep whatever variable name your code uses here
 if (data.markets && data.markets.length > 0) {
   renderMarkets(data.markets);
 }
+  if (data.alerts && data.alerts.length > 0) {
+  renderAlarms(data.alerts);
+}
+
+}
         allArticles = Array.isArray(data) ? data : [];
 
         allArticles.sort((a, b) => {
@@ -940,7 +945,10 @@ const catClass =
     const alarmLayer = L.layerGroup().addTo(map);
     let alarmsVisible = true;
 
-    function renderAlarms() {
+        let currentAlerts = ALERT_ZONES;
+
+    function renderAlarms(list = currentAlerts) {
+      currentAlerts = list;
       alarmLayer.clearLayers();
       if (!alarmsVisible) return;
 
@@ -951,7 +959,10 @@ const catClass =
         calamity: "#06b6d4"
       };
 
-      ALERT_ZONES.forEach(z => {
+      currentAlerts.forEach(z => {
+        const coords = z.coords || (z.country && COUNTRY_COORDS[z.country]);
+        if (!coords) return;
+
         const hex = colorMap[z.type] || "#ef4444";
         const icon = L.divIcon({
           className: "",
@@ -964,6 +975,12 @@ const catClass =
               <div class="alarm-core" style="background:${hex};box-shadow:0 0 12px ${hex};"></div>
             </div>`
         });
+
+        L.marker(coords, { icon })
+          .bindTooltip(`<strong>[${z.label}] ${z.name}</strong><br>${z.detail}`, { direction: "top", offset: [0, -10] })
+          .addTo(alarmLayer);
+      });
+    }
 
         L.marker(z.coords, { icon })
           .bindTooltip(`<strong>[${z.label}] ${z.name}</strong><br>${z.detail}`, { direction: "top", offset: [0, -10] })
