@@ -179,6 +179,8 @@
     }
     .badge-geo { background: #1d4ed8; color: #dbeafe; }
     .badge-eco { background: #047857; color: #d1fae5; }
+    .badge-dom { background: #7c3aed; color: #ede9fe; }
+    .badge-ent { background: #db2777; color: #fce7f3; }
     .badge-high { background: #15803d; color: #dcfce7; }
     .badge-med { background: #b45309; color: #fef3c7; }
     .badge-low { background: #991b1b; color: #fee2e2; }
@@ -208,11 +210,13 @@
   <header>
     <div class="brand">KvZsIntel <span>Live Geopolitical & Economic Map</span></div>
     <div class="controls">
-      <select id="categoryFilter">
-        <option value="ALL">All Topics</option>
-        <option value="Geopolitics">Geopolitics</option>
-        <option value="Economics">Economics</option>
-      </select>
+     <select id="categoryFilter">
+  <option value="ALL">All Topics</option>
+  <option value="Geopolitics">Geopolitics</option>
+  <option value="Economics">Economics</option>
+  <option value="Domestic">Domestic (India)</option>
+  <option value="Entertainment">Entertainment</option>
+</select>
       <select id="confidenceFilter">
         <option value="ALL">All Confidence</option>
         <option value="High">High Confidence</option>
@@ -456,7 +460,11 @@
 
       feedEl.innerHTML = displayed.map(a => {
         const isInd = isIndiaArticle(a);
-        const catClass = a.category === "Economics" ? "badge-eco" : "badge-geo";
+const catClass =
+  a.category === "Economics" ? "badge-eco" :
+  a.category === "Domestic" ? "badge-dom" :
+  a.category === "Entertainment" ? "badge-ent" :
+  "badge-geo";
         const confClass = a.confidence === "High" ? "badge-high" : (a.confidence === "Medium" ? "badge-med" : "badge-low");
         const relTime = timeAgo(a.publishedAt || a.importedAt);
         return `
