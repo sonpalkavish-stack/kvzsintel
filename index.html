@@ -12,7 +12,7 @@
   <meta property="og:title" content="KvZsIntel — Live Geopolitical & Economic Radar">
   <meta property="og:description" content="Interactive intelligence map tracking global briefs, India domestic developments, economics, and source tiers in real time.">
   <meta property="og:url" content="https://sonpalkavish-stack.github.io/kvzsintel/">
-  <meta property="og:image" content="https://sonpalkavish-stack.github.io/kvzsintel/">
+  <meta property="og:image" content="https://sonpalkavish-stack.github.io/kvzsintel/preview.png">
 
   <!-- X (Twitter) Large Preview Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -752,23 +752,21 @@
       return true;
     }
 
-    async function loadData() {
+      async function loadData() {
       try {
         const res = await fetch(API_URL, { redirect: "follow" });
         const data = await res.json();
-        // Support both the new { articles, markets } format and old array format
-const list = Array.isArray(data) ? data : (data.articles || []);
-allArticles = list; // <-- keep whatever variable name your code uses here
 
-if (data.markets && data.markets.length > 0) {
-  renderMarkets(data.markets);
-}
-  if (data.alerts && data.alerts.length > 0) {
-  renderAlarms(data.alerts);
-}
+        // Support both the new { articles, markets, alerts } object and old array format
+        const list = Array.isArray(data) ? data : (data.articles || []);
+        allArticles = list;
 
-}
-        allArticles = Array.isArray(data) ? data : [];
+        if (data.markets && data.markets.length > 0) {
+          renderMarkets(data.markets);
+        }
+        if (data.alerts && data.alerts.length > 0) {
+          renderAlarms(data.alerts);
+        }
 
         allArticles.sort((a, b) => {
           const aIn = isIndiaArticle(a) ? 1 : 0;
@@ -977,12 +975,6 @@ const catClass =
         });
 
         L.marker(coords, { icon })
-          .bindTooltip(`<strong>[${z.label}] ${z.name}</strong><br>${z.detail}`, { direction: "top", offset: [0, -10] })
-          .addTo(alarmLayer);
-      });
-    }
-
-        L.marker(z.coords, { icon })
           .bindTooltip(`<strong>[${z.label}] ${z.name}</strong><br>${z.detail}`, { direction: "top", offset: [0, -10] })
           .addTo(alarmLayer);
       });
