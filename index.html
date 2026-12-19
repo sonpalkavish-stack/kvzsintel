@@ -902,7 +902,7 @@ async function loadInternetOutages() {
       if (!coords) return;
 
       const isActive = !o.endDate;
-      const color = isActive ? '#a855f7' : '#64748b'; // Purple = active, slate = resolved
+      const color = isActive ? '#a855f7' : '#64748b';
 
       L.circleMarker(coords, {
         radius: o.type === 'NATIONWIDE' ? 11 : 7,
@@ -927,6 +927,9 @@ async function loadInternetOutages() {
     console.error('Outages load failed:', err);
   }
 }
+
+loadInternetOutages();
+setInterval(loadInternetOutages, 10 * 60 * 1000);
 
 loadInternetOutages();
 setInterval(loadInternetOutages, 10 * 60 * 1000); // refresh every 10 min
