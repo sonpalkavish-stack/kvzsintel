@@ -179,8 +179,18 @@
         const res = await fetch(API_URL, { redirect: "follow" });
         const data = await res.json();
         allArticles = Array.isArray(data) ? data : [];
-        allArticles.sort((a, b) => new Date(b.publishedAt || b.importedAt) - new Date(a.publishedAt || a.importedAt));
-        console.log("Loaded articles:", allArticles.length);
+const indiaKeywords = ["india", "indian", "delhi", "mumbai", "modi", "rbi", "sebi", "rupee", "nifty", "sensex"];
+        const isIndia = (a) => {
+          const text = ((a.headline || "") + " " + (a.summary || "") + " " + ((a.countries || []).join(" "))).toLowerCase();
+          return indiaKeywords.some(k => text.includes(k));
+        };
+
+        allArticles.sort((a, b) => {
+          const aIn = isIndia(a) ? 1 : 0;
+          const bIn = isIndia(b) ? 1 : 0;
+          if (bIn !== aIn) return bIn - aIn;
+          return new Date(b.publishedAt || b.importedAt) - new Date(a.publishedAt || a.importedAt);
+        });        console.log("Loaded articles:", allArticles.length);
         render();
 
       } catch (err) {
