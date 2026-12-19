@@ -1579,36 +1579,10 @@ const catClass =
 
     // Render immediately on page load
     renderMarkets(DEFAULT_MARKETS);
-        // Active Conflict, Emergency & Calamity Zones
-    const ALERT_ZONES = [
-      // Wars / Interstate Armed Conflicts
-      { name: "Ukraine — Eastern Front", coords: [48.5, 37.8], type: "war", label: "WAR", detail: "Active high-intensity armed conflict" },
-      { name: "Gaza / Levant", coords: [31.4, 34.4], type: "war", label: "WAR", detail: "Active conflict & humanitarian crisis" },
-      { name: "Red Sea / Yemen", coords: [15.5, 43.2], type: "war", label: "WAR", detail: "Maritime & regional military escalation" },
-
-      // Civil Wars / Internal Armed Conflicts
-      { name: "Sudan", coords: [15.5, 32.5], type: "civil", label: "CIVIL WAR", detail: "Ongoing SAF–RSF civil war" },
-      { name: "Myanmar", coords: [21.9, 95.9], type: "civil", label: "CIVIL WAR", detail: "Widespread armed resistance & instability" },
-      { name: "DR Congo (East)", coords: [-1.7, 29.2], type: "civil", label: "CIVIL WAR", detail: "Ongoing rebel & militia hostilities" },
-      { name: "Ethiopia (Amhara/Oromia)", coords: [11.5, 38.5], type: "civil", label: "CIVIL WAR", detail: "Internal armed clashes" },
-      { name: "Sahel Belt (Mali/Burkina Faso)", coords: [14.5, -1.8], type: "civil", label: "CIVIL WAR", detail: "Insurgency & security breakdown" },
-      { name: "Syria", coords: [35.2, 38.5], type: "civil", label: "CIVIL WAR", detail: "Fragmented territorial conflict" },
-
-      // National Emergencies / Acute Security Crises
-      { name: "Haiti", coords: [18.9, -72.3], type: "emergency", label: "EMERGENCY", detail: "Severe security & governance emergency" },
-      { name: "Lebanon", coords: [33.9, 35.5], type: "emergency", label: "EMERGENCY", detail: "Security & economic emergency" },
-      { name: "Venezuela", coords: [6.4, -66.5], type: "emergency", label: "EMERGENCY", detail: "Political & economic crisis" },
-
-      // Major Natural Calamity Watch Zones
-      { name: "Pacific Ring (Japan / Seismic)", coords: [36.2, 138.2], type: "calamity", label: "CALAMITY", detail: "Active seismic & typhoon monitoring" },
-      { name: "Philippines (Typhoon Belt)", coords: [12.8, 121.8], type: "calamity", label: "CALAMITY", detail: "Recurring typhoon & volcanic hazard" },
-      { name: "Bay of Bengal / Coastal Watch", coords: [16.5, 88.5], type: "calamity", label: "CALAMITY", detail: "Cyclone & monsoon flood watch" }
-    ];
 
     const alarmLayer = L.layerGroup().addTo(map);
     let alarmsVisible = true;
-
-        let currentAlerts = ALERT_ZONES;
+    let currentAlerts = [];
 
     function renderAlarms(list = currentAlerts) {
       currentAlerts = list;
@@ -1639,11 +1613,33 @@ const catClass =
             </div>`
         });
 
-        L.marker(coords, { icon })
+        const marker = L.marker(coords, { icon })
           .bindTooltip(`<strong>[${z.label}] ${z.name}</strong><br>${z.detail}`, { direction: "top", offset: [0, -10] })
           .addTo(alarmLayer);
+
+        if (z.url) {
+          marker.bindPopup(`
+            <div style="font-family:monospace;font-size:12px;line-height:1.45;max-width:240px;">
+              <b style="color:${hex};">[${z.label}] ${z.name}</b><br>
+              <span>${z.detail}</span><br>
+              <a href="${z.url}" target="_blank" style="color:#38bdf8;">Read latest report ↗</a>
+            </div>
+          `);
+        }
       });
     }
+
+    async function loadLiveConflicts() {
+      try {
+        const res = await fetch(`${API_URL}?mode=conflicts`);
+        const data = await res.json();
+        renderAlarms(data.alerts || []);
+      } catch (err) {
+        console.error("Live GDELT conflict fetch failed:", err);
+      }
+    }
+
+    loadLiveConflicts();
 
     function toggleAlarms() {
       alarmsVisible = !alarmsVisible;
