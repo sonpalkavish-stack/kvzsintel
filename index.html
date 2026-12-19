@@ -462,28 +462,33 @@
     ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.25); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); }
 
-        @media (max-width: 768px) {
+            @media (max-width: 768px) {
       body {
         height: 100dvh;
         height: 100vh;
         overflow: hidden;
       }
 
+      /* Compact single-bar mobile header */
       header {
-        padding: 8px 10px;
-        gap: 6px;
+        padding: 5px 8px;
+        gap: 4px;
         flex-direction: column;
         align-items: stretch;
       }
 
       .brand {
-        font-size: 1rem;
+        font-size: 0.85rem;
+        line-height: 1.1;
+        display: flex;
+        align-items: center;
         justify-content: space-between;
       }
 
       .brand span {
-        font-size: 0.62rem;
-        padding-left: 6px;
+        font-size: 0.55rem;
+        padding-left: 4px;
+        opacity: 0.8;
       }
 
       .controls {
@@ -492,40 +497,46 @@
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        gap: 6px;
-        padding-bottom: 2px;
+        gap: 4px;
+        padding-bottom: 1px;
       }
       .controls::-webkit-scrollbar { display: none; }
 
       .controls button,
       .controls select {
         flex-shrink: 0;
-        font-size: 0.68rem;
-        padding: 6px 9px;
-        min-height: 34px;
+        font-size: 0.62rem;
+        padding: 3px 7px;
+        min-height: 26px;
+        line-height: 1.1;
       }
 
       .sync-bar {
-        font-size: 0.65rem;
+        font-size: 0.58rem;
+        line-height: 1.1;
+        display: flex;
         justify-content: space-between;
+        align-items: center;
         width: 100%;
       }
 
       .refresh-btn {
-        min-height: 30px;
-        padding: 4px 10px;
+        min-height: 22px;
+        padding: 2px 7px;
+        font-size: 0.58rem;
       }
 
+      /* Slim markets ticker */
       .markets-bar {
-        padding: 5px 10px;
-        gap: 7px;
+        padding: 3px 8px;
+        gap: 5px;
         -webkit-overflow-scrolling: touch;
       }
 
       .mkt-chip {
-        padding: 4px 8px;
-        font-size: 0.64rem;
-        gap: 5px;
+        padding: 2px 6px;
+        font-size: 0.58rem;
+        gap: 4px;
       }
 
       .main {
@@ -534,36 +545,37 @@
         min-height: 0;
       }
 
+      /* Smaller map (30%) so articles get 70% of the screen */
       #map {
         width: 100%;
-        height: 44%;
-        min-height: 220px;
+        height: 30%;
+        min-height: 165px;
         flex: none;
       }
 
       #sidebar {
         width: 100%;
-        height: 56%;
+        height: 70%;
         flex: 1;
         min-height: 0;
         border-left: none;
         border-top: 1px solid var(--border-subtle);
-        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45);
       }
 
       .sidebar-header {
-        padding: 9px 12px;
-        font-size: 0.7rem;
+        padding: 6px 10px;
+        font-size: 0.64rem;
       }
 
       .controls-panel {
-        padding: 8px 10px;
-        gap: 7px;
+        padding: 6px 8px;
+        gap: 5px;
       }
 
       .search-input {
-        font-size: 16px; /* prevents iOS Safari auto-zoom on focus */
-        padding: 8px 10px;
+        font-size: 16px; /* stops iOS zoom on tap */
+        padding: 5px 8px;
       }
 
       .region-pills {
@@ -571,72 +583,69 @@
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        padding-bottom: 2px;
+        padding-bottom: 1px;
+        gap: 4px;
       }
       .region-pills::-webkit-scrollbar { display: none; }
 
       .region-pill {
         flex-shrink: 0;
-        padding: 6px 11px;
-        font-size: 0.66rem;
-        min-height: 32px;
+        padding: 4px 9px;
+        font-size: 0.6rem;
+        min-height: 26px;
       }
 
+      /* Scrollable articles feed */
       #feed {
-        padding: 10px;
-        gap: 8px;
+        padding: 8px;
+        gap: 7px;
+        overflow-y: auto;
         -webkit-overflow-scrolling: touch;
       }
 
       .card {
-        padding: 11px 12px;
+        padding: 9px 10px;
       }
 
       .card h3 {
-        font-size: 0.88rem;
+        font-size: 0.84rem;
+        line-height: 1.25;
       }
 
       .card p {
-        font-size: 0.76rem;
+        font-size: 0.72rem;
+        line-height: 1.35;
       }
 
-      /* Compact legend so it doesn't crowd the mobile map */
+      /* Hide/shrink map overlays so the smaller map stays readable */
       .alarm-legend {
-        bottom: auto;
-        top: 10px;
-        left: 10px;
-        padding: 5px 8px;
-        font-size: 0.58rem;
-        gap: 3px;
+        display: none;
       }
 
-      /* Keep ADS-B control bar compact on mobile */
       .adsb-control-box {
-        font-size: 10px;
-        padding: 4px 6px;
-        gap: 4px;
+        font-size: 9px;
+        padding: 3px 5px;
+        gap: 3px;
       }
 
       .adsb-control-box select,
       .adsb-control-box button {
-        font-size: 10px;
-        padding: 3px 5px;
+        font-size: 9px;
+        padding: 2px 4px;
       }
 
-      /* Keep Leaflet popups within phone screen width */
       .leaflet-popup-content-wrapper {
         max-width: 82vw;
       }
       .leaflet-popup-content {
-        margin: 10px 12px;
+        margin: 8px 10px;
         font-size: 11px;
-        line-height: 1.4;
+        line-height: 1.35;
       }
 
-      /* Avoid crowding the mobile header with huge zoom buttons */
       .leaflet-top.leaflet-left {
         top: auto;
-        bottom: 12px;
+        bottom: 8px;
       }
     }
 
