@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
 
   <!-- Basic SEO & Description -->
   <meta name="description" content="Real-time geopolitical, economic, and India-focused intelligence dashboard tracking global briefs on an interactive map.">
@@ -462,11 +462,184 @@
     ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.25); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); }
 
-    @media (max-width: 768px) {
-      .main { flex-direction: column; }
-      #map { height: 46%; }
-      #sidebar { width: 100%; height: 54%; border-left: none; border-top: 1px solid var(--border-subtle); }
+        @media (max-width: 768px) {
+      body {
+        height: 100dvh;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      header {
+        padding: 8px 10px;
+        gap: 6px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .brand {
+        font-size: 1rem;
+        justify-content: space-between;
+      }
+
+      .brand span {
+        font-size: 0.62rem;
+        padding-left: 6px;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+      }
+      .controls::-webkit-scrollbar { display: none; }
+
+      .controls button,
+      .controls select {
+        flex-shrink: 0;
+        font-size: 0.68rem;
+        padding: 6px 9px;
+        min-height: 34px;
+      }
+
+      .sync-bar {
+        font-size: 0.65rem;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .refresh-btn {
+        min-height: 30px;
+        padding: 4px 10px;
+      }
+
+      .markets-bar {
+        padding: 5px 10px;
+        gap: 7px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .mkt-chip {
+        padding: 4px 8px;
+        font-size: 0.64rem;
+        gap: 5px;
+      }
+
+      .main {
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+      }
+
+      #map {
+        width: 100%;
+        height: 44%;
+        min-height: 220px;
+        flex: none;
+      }
+
+      #sidebar {
+        width: 100%;
+        height: 56%;
+        flex: 1;
+        min-height: 0;
+        border-left: none;
+        border-top: 1px solid var(--border-subtle);
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5);
+      }
+
+      .sidebar-header {
+        padding: 9px 12px;
+        font-size: 0.7rem;
+      }
+
+      .controls-panel {
+        padding: 8px 10px;
+        gap: 7px;
+      }
+
+      .search-input {
+        font-size: 16px; /* prevents iOS Safari auto-zoom on focus */
+        padding: 8px 10px;
+      }
+
+      .region-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .region-pills::-webkit-scrollbar { display: none; }
+
+      .region-pill {
+        flex-shrink: 0;
+        padding: 6px 11px;
+        font-size: 0.66rem;
+        min-height: 32px;
+      }
+
+      #feed {
+        padding: 10px;
+        gap: 8px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .card {
+        padding: 11px 12px;
+      }
+
+      .card h3 {
+        font-size: 0.88rem;
+      }
+
+      .card p {
+        font-size: 0.76rem;
+      }
+
+      /* Compact legend so it doesn't crowd the mobile map */
+      .alarm-legend {
+        bottom: auto;
+        top: 10px;
+        left: 10px;
+        padding: 5px 8px;
+        font-size: 0.58rem;
+        gap: 3px;
+      }
+
+      /* Keep ADS-B control bar compact on mobile */
+      .adsb-control-box {
+        font-size: 10px;
+        padding: 4px 6px;
+        gap: 4px;
+      }
+
+      .adsb-control-box select,
+      .adsb-control-box button {
+        font-size: 10px;
+        padding: 3px 5px;
+      }
+
+      /* Keep Leaflet popups within phone screen width */
+      .leaflet-popup-content-wrapper {
+        max-width: 82vw;
+      }
+      .leaflet-popup-content {
+        margin: 10px 12px;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      /* Avoid crowding the mobile header with huge zoom buttons */
+      .leaflet-top.leaflet-left {
+        top: auto;
+        bottom: 12px;
+      }
     }
+
     /* Global Markets Telemetry Ticker Bar */
     .markets-bar {
       background: rgba(5, 10, 22, 0.92);
@@ -619,81 +792,7 @@
       border-color: var(--border-subtle);
       color: var(--text-muted);
     }
-
-  html, body, #app-container {
-    height: 100vh;
-    height: 100dvh;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .toolbar-chips {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  @media (max-width: 768px) {
-    #layout {
-      flex-direction: column;
-      position: relative;
-    }
-
-    #map {
-      width: 100%;
-      height: 100dvh;
-    }
-
-    #news-panel {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      max-height: 55dvh;
-      z-index: 1000;
-      border-radius: 16px 16px 0 0;
-      transform: translateY(100%);
-      transition: transform 0.25s ease-out;
-    }
-
-    #news-panel.open {
-      transform: translateY(0);
-    }
-
-    .leaflet-popup-content-wrapper {
-      max-width: 82vw;
-    }
-
-    .leaflet-popup-content {
-      max-height: 45dvh;
-      overflow-y: auto;
-      font-size: 13px;
-    }
-
-    #mobile-briefs-btn {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 1001;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 999px;
-      display: block;
-    }
-  }
-
-  /* Hide the mobile toggle button on desktop */
-  @media (min-width: 769px) {
-    #mobile-briefs-btn {
-      display: none;
-    }
-  }
+      
   </style>
 </head>
 <body>
@@ -1478,11 +1577,14 @@ const catClass =
       btn.classList.toggle("off", !chokeVisible);
       renderChokepoints();
     }
-window.addEventListener('resize', () => {
-  if (typeof map !== 'undefined' && map.invalidateSize) {
-    setTimeout(() => map.invalidateSize(), 150);
-  }
-});
+
+    // Force Leaflet to recalculate map tile dimensions on mobile resize/orientation change
+    window.addEventListener("resize", () => {
+      setTimeout(() => map.invalidateSize(), 150);
+    });
+    window.addEventListener("orientationchange", () => {
+      setTimeout(() => map.invalidateSize(), 250);
+    });
 
   </script>
     <button id="mobile-briefs-btn" onclick="document.getElementById('news-panel').classList.toggle('open')">
