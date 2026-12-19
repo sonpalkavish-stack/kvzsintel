@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -618,6 +620,80 @@
       color: var(--text-muted);
     }
 
+  html, body, #app-container {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .toolbar-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  @media (max-width: 768px) {
+    #layout {
+      flex-direction: column;
+      position: relative;
+    }
+
+    #map {
+      width: 100%;
+      height: 100dvh;
+    }
+
+    #news-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-height: 55dvh;
+      z-index: 1000;
+      border-radius: 16px 16px 0 0;
+      transform: translateY(100%);
+      transition: transform 0.25s ease-out;
+    }
+
+    #news-panel.open {
+      transform: translateY(0);
+    }
+
+    .leaflet-popup-content-wrapper {
+      max-width: 82vw;
+    }
+
+    .leaflet-popup-content {
+      max-height: 45dvh;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+
+    #mobile-briefs-btn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 1001;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      display: block;
+    }
+  }
+
+  /* Hide the mobile toggle button on desktop */
+  @media (min-width: 769px) {
+    #mobile-briefs-btn {
+      display: none;
+    }
+  }
   </style>
 </head>
 <body>
@@ -1226,6 +1302,7 @@ const catClass =
       { name: "NYSE",      open: 23050.10, close: 23232.57, prevClose: 23028.57 },
       { name: "S&P 500",   open: 7217.60,  close: 7325.24,  prevClose: 7217.60 },
       { name: "NASDAQ",    open: 24420.18, close: 24888.18, prevClose: 24420.18 }
+      
     ];
 
     function renderMarkets(list) {
@@ -1401,7 +1478,16 @@ const catClass =
       btn.classList.toggle("off", !chokeVisible);
       renderChokepoints();
     }
+window.addEventListener('resize', () => {
+  if (typeof map !== 'undefined' && map.invalidateSize) {
+    setTimeout(() => map.invalidateSize(), 150);
+  }
+});
 
   </script>
+    <button id="mobile-briefs-btn" onclick="document.getElementById('news-panel').classList.toggle('open')">
+    Briefs
+  </button>
+
 </body>
 </html>
