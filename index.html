@@ -464,13 +464,97 @@
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.3);
     }
-      
+          /* Active Conflict & Calamity Alarm Markers */
+    .alarm-marker {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .alarm-core {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      position: relative;
+      z-index: 2;
+      border: 1.5px solid #fff;
+    }
+    .alarm-pulse {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      opacity: 0;
+      animation: alarmRipple 1.6s ease-out infinite;
+    }
+    .alarm-pulse.delay {
+      animation-delay: 0.8s;
+    }
+    @keyframes alarmRipple {
+      0% { transform: scale(0.4); opacity: 0.95; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    /* Alert Color Coding */
+    .alarm-war       { color: #ef4444; } /* Red: Active War / Armed Conflict */
+    .alarm-civil     { color: #f97316; } /* Orange: Civil War / Insurgency */
+    .alarm-emergency { color: #facc15; } /* Yellow: State of Emergency / Crisis */
+    .alarm-calamity  { color: #06b6d4; } /* Cyan: Natural Calamity / Disaster */
+
+    /* Toggle Button in Header */
+    .alert-toggle-btn {
+      font-family: var(--font-mono);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .alert-toggle-btn:hover {
+      background: rgba(239, 68, 68, 0.28);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
+    }
+    .alert-toggle-btn.off {
+      background: rgba(15, 23, 42, 0.7);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    /* Floating Compact Legend on Map */
+    .alarm-legend {
+      position: absolute;
+      bottom: 18px;
+      left: 14px;
+      z-index: 600;
+      background: rgba(5, 10, 22, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: none;
+    }
+    .legend-row { display: flex; align-items: center; gap: 7px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
   </style>
 </head>
 <body>
   <header>
     <div class="brand">KvZsIntel <span>Live Geopolitical & Economic Map</span></div>
     <div class="controls">
+      <button id="toggleAlarmsBtn" class="alert-toggle-btn" onclick="toggleAlarms()">⚠ ALERTS: ON</button>
+
      <select id="categoryFilter">
   <option value="ALL">All Topics</option>
   <option value="Geopolitics">Geopolitics</option>
@@ -498,6 +582,13 @@
 
   <div class="main">
     <div id="map"></div>
+    <div class="alarm-legend">
+  <div class="legend-row"><span class="legend-dot" style="background:#ef4444;box-shadow:0 0 6px #ef4444;"></span> WAR / CONFLICT</div>
+  <div class="legend-row"><span class="legend-dot" style="background:#f97316;box-shadow:0 0 6px #f97316;"></span> CIVIL WAR</div>
+  <div class="legend-row"><span class="legend-dot" style="background:#facc15;box-shadow:0 0 6px #facc15;"></span> EMERGENCY</div>
+  <div class="legend-row"><span class="legend-dot" style="background:#06b6d4;box-shadow:0 0 6px #06b6d4;"></span> CALAMITY</div>
+</div>
+
     <div id="sidebar">
       <div class="sidebar-header">
         <span id="panelTitle">Latest Global Briefs</span>
@@ -820,6 +911,77 @@ const catClass =
 
     // Render immediately on page load
     renderMarkets(DEFAULT_MARKETS);
+        // Active Conflict, Emergency & Calamity Zones
+    const ALERT_ZONES = [
+      // Wars / Interstate Armed Conflicts
+      { name: "Ukraine — Eastern Front", coords: [48.5, 37.8], type: "war", label: "WAR", detail: "Active high-intensity armed conflict" },
+      { name: "Gaza / Levant", coords: [31.4, 34.4], type: "war", label: "WAR", detail: "Active conflict & humanitarian crisis" },
+      { name: "Red Sea / Yemen", coords: [15.5, 43.2], type: "war", label: "WAR", detail: "Maritime & regional military escalation" },
+
+      // Civil Wars / Internal Armed Conflicts
+      { name: "Sudan", coords: [15.5, 32.5], type: "civil", label: "CIVIL WAR", detail: "Ongoing SAF–RSF civil war" },
+      { name: "Myanmar", coords: [21.9, 95.9], type: "civil", label: "CIVIL WAR", detail: "Widespread armed resistance & instability" },
+      { name: "DR Congo (East)", coords: [-1.7, 29.2], type: "civil", label: "CIVIL WAR", detail: "Ongoing rebel & militia hostilities" },
+      { name: "Ethiopia (Amhara/Oromia)", coords: [11.5, 38.5], type: "civil", label: "CIVIL WAR", detail: "Internal armed clashes" },
+      { name: "Sahel Belt (Mali/Burkina Faso)", coords: [14.5, -1.8], type: "civil", label: "CIVIL WAR", detail: "Insurgency & security breakdown" },
+      { name: "Syria", coords: [35.2, 38.5], type: "civil", label: "CIVIL WAR", detail: "Fragmented territorial conflict" },
+
+      // National Emergencies / Acute Security Crises
+      { name: "Haiti", coords: [18.9, -72.3], type: "emergency", label: "EMERGENCY", detail: "Severe security & governance emergency" },
+      { name: "Lebanon", coords: [33.9, 35.5], type: "emergency", label: "EMERGENCY", detail: "Security & economic emergency" },
+      { name: "Venezuela", coords: [6.4, -66.5], type: "emergency", label: "EMERGENCY", detail: "Political & economic crisis" },
+
+      // Major Natural Calamity Watch Zones
+      { name: "Pacific Ring (Japan / Seismic)", coords: [36.2, 138.2], type: "calamity", label: "CALAMITY", detail: "Active seismic & typhoon monitoring" },
+      { name: "Philippines (Typhoon Belt)", coords: [12.8, 121.8], type: "calamity", label: "CALAMITY", detail: "Recurring typhoon & volcanic hazard" },
+      { name: "Bay of Bengal / Coastal Watch", coords: [16.5, 88.5], type: "calamity", label: "CALAMITY", detail: "Cyclone & monsoon flood watch" }
+    ];
+
+    const alarmLayer = L.layerGroup().addTo(map);
+    let alarmsVisible = true;
+
+    function renderAlarms() {
+      alarmLayer.clearLayers();
+      if (!alarmsVisible) return;
+
+      const colorMap = {
+        war: "#ef4444",
+        civil: "#f97316",
+        emergency: "#facc15",
+        calamity: "#06b6d4"
+      };
+
+      ALERT_ZONES.forEach(z => {
+        const hex = colorMap[z.type] || "#ef4444";
+        const icon = L.divIcon({
+          className: "",
+          iconSize: [20, 20],
+          iconAnchor: [10, 10],
+          html: `
+            <div class="alarm-marker alarm-${z.type}">
+              <div class="alarm-pulse"></div>
+              <div class="alarm-pulse delay"></div>
+              <div class="alarm-core" style="background:${hex};box-shadow:0 0 12px ${hex};"></div>
+            </div>`
+        });
+
+        L.marker(z.coords, { icon })
+          .bindTooltip(`<strong>[${z.label}] ${z.name}</strong><br>${z.detail}`, { direction: "top", offset: [0, -10] })
+          .addTo(alarmLayer);
+      });
+    }
+
+    function toggleAlarms() {
+      alarmsVisible = !alarmsVisible;
+      const btn = document.getElementById("toggleAlarmsBtn");
+      btn.textContent = alarmsVisible ? "⚠ ALERTS: ON" : "⚠ ALERTS: OFF";
+      btn.classList.toggle("off", !alarmsVisible);
+      renderAlarms();
+    }
+
+    // Draw alarms on load
+    renderAlarms();
+
   </script>
 </body>
 </html>
