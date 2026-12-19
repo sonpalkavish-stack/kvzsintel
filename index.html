@@ -1741,6 +1741,7 @@ const catClass =
     });
 
 // === STATIC GEOJSON LAYER: Global Subsea Fiber Cables (TeleGeography v3) ===
+// === STATIC GEOJSON LAYER: Global Subsea Fiber Cables (TeleGeography v3) ===
 const cablesLayer = L.layerGroup();
 let cablesLoaded = false;
 let cablesVisible = false;
@@ -1770,9 +1771,8 @@ async function toggleCables() {
       const cablesGeo = data.cables;
       const landingGeo = data.landings;
 
-      // 1. Cable routes (keep everything below here the same)
+      // 1. Cable routes
       L.geoJSON(cablesGeo, {
-
         style: (feature) => ({
           color: (feature.properties && feature.properties.color) || "#38bdf8",
           weight: 1.4,
