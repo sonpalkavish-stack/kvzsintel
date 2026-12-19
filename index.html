@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 
@@ -467,12 +466,21 @@
     }
 
           @media (max-width: 768px) {
-      html, body {
-        height: 100dvh;
+     html, body {
         height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        padding: 0;
         overflow: hidden;
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-        box-sizing: border-box;
+        background: #0a0f1c; /* matches your dark theme so zero white ever shows */
+      }
+
+      .main {
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
       }
 
       header {
