@@ -461,6 +461,10 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.25); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); }
+    #news-toggle,
+    .news-toggle {
+      display: none;
+    }
 
           @media (max-width: 768px) {
       html, body {
@@ -633,6 +637,32 @@
 
       .leaflet-popup-content-wrapper {
         max-width: 82vw;
+      }
+                  /* Hide Briefs button on desktop, style it cleanly on mobile */
+      #news-toggle,
+      .news-toggle {
+        display: block;
+        width: 100%;
+        padding: 8px;
+        background: #0f172a;
+        color: #e2e8f0;
+        border: none;
+        border-top: 1px solid var(--border-subtle);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        flex-shrink: 0;
+        z-index: 10;
+      }
+
+      /* When Briefs are collapsed: hide sidebar and let map fill the screen */
+      body.briefs-hidden #sidebar {
+        display: none !important;
+      }
+      body.briefs-hidden #map {
+        height: 100% !important;
+        flex: 1 !important;
       }
     }
 
@@ -1581,6 +1611,25 @@ const catClass =
     });
     window.addEventListener("orientationchange", () => {
       setTimeout(() => map.invalidateSize(), 250);
+    });
+    // Make the mobile "Briefs" button collapse/expand the news sidebar
+    document.addEventListener("DOMContentLoaded", () => {
+      const briefsBtn =
+        document.getElementById("news-toggle") ||
+        document.querySelector(".news-toggle") ||
+        Array.from(document.querySelectorAll("button"))
+          .find(b => b.textContent.trim().toLowerCase() === "briefs");
+
+      if (!briefsBtn) return;
+
+      briefsBtn.textContent = "Hide Briefs";
+      briefsBtn.addEventListener("click", () => {
+        const hidden = document.body.classList.toggle("briefs-hidden");
+        briefsBtn.textContent = hidden ? "Show Briefs" : "Hide Briefs";
+        setTimeout(() => {
+          if (typeof map !== "undefined") map.invalidateSize();
+        }, 120);
+      });
     });
 
   </script>
