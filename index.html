@@ -1763,7 +1763,6 @@ async function toggleCables() {
   if (!cablesLoaded) {
     if (btn) btn.textContent = "CABLES: LOADING...";
     try {
-         try {
       const res = await fetch(`${API_URL}?mode=cables`);
       const data = await res.json();
       if (data.error) throw new Error(data.error);
