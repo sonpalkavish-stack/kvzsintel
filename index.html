@@ -823,7 +823,7 @@ function renderMilAircraft() {
 
 async function loadMilAircraft() {
   try {
-    const res = await fetch('https://api.adsb.lol/v2/mil');
+    const res = await fetch(`${API_URL}?mode=mil`, { redirect: "follow" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     cachedMilAircraft = Array.isArray(data.ac) ? data.ac : [];
