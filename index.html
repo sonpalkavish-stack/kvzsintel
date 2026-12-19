@@ -30,6 +30,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
+      .mil-plane-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  color: #38bdf8;
+  text-shadow: 0 0 6px rgba(56, 189, 248, 0.85);
+  transition: transform 0.3s linear;
+}
+.mil-plane-icon.emergency {
+  color: #ff3b3b;
+  text-shadow: 0 0 8px rgba(255, 59, 59, 0.95);
+}
+.adsb-control-box {
+  background: rgba(10, 14, 23, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: #e2e8f0;
+  font-family: monospace;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(6px);
+}
+.adsb-control-box select,
+.adsb-control-box button {
+  background: #0f172a;
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 11px;
+  cursor: pointer;
+}
+
       @keyframes quakePulse {
   0%   { opacity: 0.9; transform: scale(1); }
   50%  { opacity: 0.35; transform: scale(1.25); }
@@ -721,6 +760,121 @@
       noWrap: true,        // Prevents the world from repeating side-by-side
       bounds: worldBounds  // Stops loading empty tiles outside the world
     }).addTo(map);
+    // === LIVE LAYER: Military & Gov ADS-B Aircraft (adsb.lol) ===
+const milLayer = L.layerGroup().addTo(map);
+let milVisible = true;
+let milRegion = 'ALL';
+let cachedMilAircraft = [];
+
+// Bounding boxes: [minLat, minLon, maxLat, maxLon]
+const MIL_REGIONS = {
+  ALL: null,
+  RED_SEA: [10, 32, 31, 52],
+  INDIAN_OCEAN: [-15, 50, 26, 98],
+  SOUTH_CHINA_SEA: [0, 102, 26, 126],
+  EUROPE: [34, -12, 70, 42]
+};
+
+function renderMilAircraft() {
+  milLayer.clearLayers();
+  if (!milVisible) return;
+
+  const box = MIL_REGIONS[milRegion];
+  let shown = 0;
+
+  cachedMilAircraft.forEach(ac => {
+    if (typeof ac.lat !== 'number' || typeof ac.lon !== 'number') return;
+
+    if (box) {
+      const [minLat, minLon, maxLat, maxLon] = box;
+      if (ac.lat < minLat || ac.lat > maxLat || ac.lon < minLon || ac.lon > maxLon) return;
+    }
+
+    shown++;
+    const heading = ac.track || 0;
+    const isEmergency = ['7500', '7600', '7700'].includes(String(ac.squawk));
+    const callsign = (ac.flight || ac.r || ac.hex || 'UNKNOWN').trim();
+    const alt = ac.alt_baro === 'ground' ? 'GND' : (ac.alt_baro ? `${Number(ac.alt_baro).toLocaleString()} ft` : 'N/A');
+    const speed = ac.gs ? `${Math.round(ac.gs)} kt` : 'N/A';
+
+    const icon = L.divIcon({
+      className: '',
+      html: `<div class="mil-plane-icon ${isEmergency ? 'emergency' : ''}" style="transform: rotate(${heading}deg);">▲</div>`,
+      iconSize: [18, 18],
+      iconAnchor: [9, 9]
+    });
+
+    L.marker([ac.lat, ac.lon], { icon })
+      .bindPopup(`
+        <div style="font-family:monospace;font-size:12px;line-height:1.45;">
+          <b style="color:${isEmergency ? '#ff4d4d' : '#38bdf8'};">${callsign}</b> ${ac.t ? `(${ac.t})` : ''}<br>
+          ${ac.desc ? `${ac.desc}<br>` : ''}
+          Hex: ${ac.hex || 'N/A'} | Reg: ${ac.r || 'N/A'}<br>
+          Alt: ${alt} | Spd: ${speed} | Hdg: ${Math.round(heading)}°<br>
+          Squawk: ${ac.squawk || 'N/A'}
+        </div>
+      `)
+      .addTo(milLayer);
+  });
+
+  const countEl = document.getElementById('milCount');
+  if (countEl) countEl.textContent = shown;
+}
+
+async function loadMilAircraft() {
+  try {
+    const res = await fetch('https://api.adsb.lol/v2/mil');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    cachedMilAircraft = Array.isArray(data.ac) ? data.ac : [];
+    renderMilAircraft();
+  } catch (err) {
+    console.error('adsb.lol load failed:', err);
+  }
+}
+
+// Floating Toggle + Region Filter Control on the Map
+const adsbControl = L.control({ position: 'topright' });
+adsbControl.onAdd = function () {
+  const div = L.DomUtil.create('div', 'adsb-control-box');
+  div.innerHTML = `
+    <button id="milToggleBtn">MIL ON</button>
+    <select id="milRegionSelect">
+      <option value="ALL">Global MIL</option>
+      <option value="RED_SEA">Red Sea</option>
+      <option value="INDIAN_OCEAN">Indian Ocean</option>
+      <option value="SOUTH_CHINA_SEA">South China Sea</option>
+      <option value="EUROPE">Europe</option>
+    </select>
+    <span><b id="milCount">0</b> ac</span>
+  `;
+  L.DomEvent.disableClickPropagation(div);
+  return div;
+};
+adsbControl.addTo(map);
+
+document.getElementById('milToggleBtn').addEventListener('click', (e) => {
+  milVisible = !milVisible;
+  e.target.textContent = milVisible ? 'MIL ON' : 'MIL OFF';
+  renderMilAircraft();
+});
+
+document.getElementById('milRegionSelect').addEventListener('change', (e) => {
+  milRegion = e.target.value;
+  const views = {
+    ALL: [[20, 40], 2],
+    RED_SEA: [[20, 42], 5],
+    INDIAN_OCEAN: [[10, 74], 4],
+    SOUTH_CHINA_SEA: [[14, 114], 5],
+    EUROPE: [[50, 12], 4]
+  };
+  if (views[milRegion]) map.setView(views[milRegion][0], views[milRegion][1]);
+  renderMilAircraft();
+});
+
+loadMilAircraft();
+setInterval(loadMilAircraft, 3 * 60 * 1000); // auto-refresh every 3 min (stays under 500 req/day)
+
 // === LIVE LAYER: USGS M4.5+ Earthquakes (Past 24H) ===
 const quakeLayer = L.layerGroup().addTo(map);
 
