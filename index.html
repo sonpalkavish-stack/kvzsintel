@@ -20,15 +20,15 @@
     header {
       background: #0f172a;
       border-bottom: 1px solid #1e293b;
-      padding: 12px 20px;
+      padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .brand { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; color: #38bdf8; }
-    .brand span { color: #f8fafc; font-weight: 400; font-size: 0.9rem; margin-left: 8px; opacity: 0.7; }
+    .brand { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; color: #38bdf8; }
+    .brand span { color: #f8fafc; font-weight: 400; font-size: 0.85rem; margin-left: 8px; opacity: 0.7; }
     .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     select, button {
       background: #1e293b;
@@ -36,14 +36,48 @@
       border: 1px solid #334155;
       padding: 6px 12px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
     button:hover, select:hover { border-color: #38bdf8; }
+
+    /* Header Sync Bar */
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .refresh-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .refresh-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+    /* Layout */
     .main { display: flex; flex: 1; overflow: hidden; }
     #map { flex: 1; height: 100%; background: #0a0f1c; }
     #sidebar {
-      width: 390px;
+      width: 400px;
       max-width: 100%;
       background: #0f172a;
       border-left: 1px solid #1e293b;
@@ -52,7 +86,7 @@
       overflow: hidden;
     }
     .sidebar-header {
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-bottom: 1px solid #1e293b;
       font-size: 0.85rem;
       color: #94a3b8;
@@ -60,156 +94,114 @@
       justify-content: space-between;
       align-items: center;
     }
+
+    /* Search & Region Quick-Jumps */
+    .controls-panel {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #0b1120;
+    }
+    .search-input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #38bdf8; }
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .region-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .region-pill:hover { background: rgba(255, 255, 255, 0.12); }
+    .region-pill.active {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #020617;
+      font-weight: 600;
+    }
+
+    /* Feed & Cards */
     #feed { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .card {
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: #131c31;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 8px;
       padding: 12px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, transform 0.1s;
     }
-    .card:hover { border-color: #38bdf8; }
-    .card-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.72rem; }
-    .badge { padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-1px);
+    }
+    .card-meta {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 7px;
+      font-size: 0.7rem;
+    }
+    .badge {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 10px;
+    }
+    .badge-india {
+      background: rgba(249, 115, 22, 0.18);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+    .badge-global {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
     .badge-geo { background: #1d4ed8; color: #dbeafe; }
     .badge-eco { background: #047857; color: #d1fae5; }
     .badge-high { background: #15803d; color: #dcfce7; }
     .badge-med { background: #b45309; color: #fef3c7; }
     .badge-low { background: #991b1b; color: #fee2e2; }
     .badge-tier { background: #334155; color: #cbd5e1; }
+    .time-ago { margin-left: auto; color: #94a3b8; font-size: 11px; }
+
     .card h3 { font-size: 0.92rem; line-height: 1.35; margin-bottom: 6px; }
     .card h3 a { color: #f8fafc; text-decoration: none; }
     .card h3 a:hover { color: #38bdf8; }
-    .card p { font-size: 0.8rem; color: #94a3b8; line-height: 1.4; margin-bottom: 6px; }
-    .card-footer { font-size: 0.72rem; color: #64748b; display: flex; justify-content: space-between; }
+    .card p { font-size: 0.8rem; color: #94a3b8; line-height: 1.4; margin-bottom: 7px; }
+    .card-footer { font-size: 0.72rem; color: #64748b; display: flex; justify-content: space-between; gap: 8px; }
     .loading { padding: 20px; text-align: center; color: #64748b; font-size: 0.9rem; }
+
+    /* Thin Dark Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
     @media (max-width: 768px) {
       .main { flex-direction: column; }
-      #map { height: 50%; }
-      #sidebar { width: 100%; height: 50%; border-left: none; border-top: 1px solid #1e293b; }
+      #map { height: 48%; }
+      #sidebar { width: 100%; height: 52%; border-left: none; border-top: 1px solid #1e293b; }
     }
-    /* Header Sync Bar */
-.sync-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #94a3b8;
-}
-.live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-.refresh-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #e2e8f0;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.refresh-btn:hover { background: rgba(255, 255, 255, 0.14); }
-
-/* Search & Region Quick-Jumps */
-.controls-panel {
-  padding: 10px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.search-input {
-  width: 100%;
-  box-sizing: border-box;
-  background: #0b1220;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
-  padding: 7px 10px;
-  border-radius: 6px;
-  font-size: 13px;
-  outline: none;
-}
-.search-input:focus { border-color: #38bdf8; }
-
-.region-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.region-pill {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
-  padding: 4px 9px;
-  border-radius: 999px;
-  font-size: 11px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.region-pill:hover { background: rgba(255, 255, 255, 0.12); }
-.region-pill.active {
-  background: #38bdf8;
-  border-color: #38bdf8;
-  color: #020617;
-  font-weight: 600;
-}
-
-/* Polished Cards & Badges */
-.intel-card {
-  background: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 12px;
-  margin-bottom: 10px;
-  cursor: pointer;
-  transition: border-color 0.15s, transform 0.1s;
-}
-.intel-card:hover {
-  border-color: rgba(56, 189, 248, 0.5);
-  transform: translateY(-1px);
-}
-.card-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #94a3b8;
-  margin-bottom: 6px;
-}
-.badge {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 2px 6px;
-  border-radius: 4px;
-  text-transform: uppercase;
-}
-.badge-india {
-  background: rgba(249, 115, 22, 0.18);
-  color: #fb923c;
-  border: 1px solid rgba(249, 115, 22, 0.35);
-}
-.badge-global {
-  background: rgba(56, 189, 248, 0.15);
-  color: #7dd3fc;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-/* Thin Dark Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #020617; }
-::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-
   </style>
 </head>
 <body>
@@ -230,28 +222,11 @@
       <button onclick="resetView()">Reset to India</button>
     </div>
     <div class="sync-bar">
-  <span class="live-dot"></span>
-  <span id="last-synced">Syncing...</span>
-  <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
-</div>
+      <span class="live-dot"></span>
+      <span id="last-synced">Syncing...</span>
+      <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+    </div>
   </header>
-<div class="controls-panel">
-  <input
-    type="text"
-    id="search-input"
-    class="search-input"
-    placeholder="Search India, RBI, China, tariff..."
-    oninput="render()"
-  />
-  <div class="region-pills">
-    <button class="region-pill active" data-region="ALL" onclick="selectRegion('ALL', this)">All</button>
-    <button class="region-pill" data-region="INDIA" onclick="selectRegion('INDIA', this)">India</button>
-    <button class="region-pill" data-region="INDO-PACIFIC" onclick="selectRegion('INDO-PACIFIC', this)">Indo-Pacific</button>
-    <button class="region-pill" data-region="MIDDLE EAST" onclick="selectRegion('MIDDLE EAST', this)">Middle East</button>
-    <button class="region-pill" data-region="EUROPE" onclick="selectRegion('EUROPE', this)">Europe</button>
-    <button class="region-pill" data-region="AMERICAS" onclick="selectRegion('AMERICAS', this)">US / Americas</button>
-  </div>
-</div>
 
   <div class="main">
     <div id="map"></div>
@@ -260,15 +235,30 @@
         <span id="panelTitle">Latest Global Briefs</span>
         <span id="articleCount">Loading...</span>
       </div>
+      <div class="controls-panel">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search India, RBI, China, tariff..."
+          oninput="render()"
+        />
+        <div class="region-pills">
+          <button class="region-pill active" data-region="ALL" onclick="selectRegion('ALL', this)">All</button>
+          <button class="region-pill" data-region="INDIA" onclick="selectRegion('INDIA', this)">India</button>
+          <button class="region-pill" data-region="INDO-PACIFIC" onclick="selectRegion('INDO-PACIFIC', this)">Indo-Pacific</button>
+          <button class="region-pill" data-region="MIDDLE EAST" onclick="selectRegion('MIDDLE EAST', this)">Middle East</button>
+          <button class="region-pill" data-region="EUROPE" onclick="selectRegion('EUROPE', this)">Europe</button>
+          <button class="region-pill" data-region="AMERICAS" onclick="selectRegion('AMERICAS', this)">US / Americas</button>
+        </div>
+      </div>
       <div id="feed"><div class="loading">Fetching live intelligence from Sheet...</div></div>
     </div>
   </div>
 
   <script>
-    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
     const API_URL = "https://script.google.com/macros/s/AKfycby41mOJmyz8HpTcNm45u4I6ua4qhTYldnxZnC6Z0v6BfFrZRX9ceesU9kgFZnNzaISSjA/exec";
 
-    // Built-in coordinates for key geopolitical nations (centered on India)
     const COUNTRY_COORDS = {
       "India": [20.59, 78.96], "China": [35.86, 104.19], "Pakistan": [30.37, 69.34],
       "Bangladesh": [23.68, 90.35], "Sri Lanka": [7.87, 80.77], "Nepal": [28.39, 84.12],
@@ -297,47 +287,109 @@
       "Hong Kong": [22.31, 114.16], "Kosovo": [42.60, 20.90], "Somalia": [5.15, 46.19]
     };
 
+    const REGION_VIEWS = {
+      "ALL":          { center: [22, 78],   zoom: 3, keywords: [] },
+      "INDIA":        { center: [22.5, 79], zoom: 5, keywords: ["india", "indian", "delhi", "mumbai", "modi", "rbi", "sebi", "rupee", "nifty", "sensex", "bharat"] },
+      "INDO-PACIFIC": { center: [15, 115],  zoom: 4, keywords: ["china", "japan", "taiwan", "indo-pacific", "australia", "korea", "asean", "south china sea"] },
+      "MIDDLE EAST":  { center: [27, 45],   zoom: 5, keywords: ["iran", "israel", "saudi", "uae", "qatar", "gaza", "red sea", "middle east", "gulf"] },
+      "EUROPE":       { center: [50, 15],   zoom: 4, keywords: ["russia", "ukraine", "eu", "europe", "uk", "germany", "france", "nato"] },
+      "AMERICAS":     { center: [38, -95],  zoom: 4, keywords: ["us", "usa", "united states", "trump", "fed", "washington", "tariff", "america"] }
+    };
+
+    const INDIA_KEYWORDS = ["india", "indian", "delhi", "mumbai", "modi", "rbi", "sebi", "rupee", "nifty", "sensex", "bharat"];
+
+    // Declare state BEFORE calling loadData()
+    let allArticles = [];
+    let selectedCountry = null;
+    let activeRegion = "ALL";
+
     const map = L.map("map", { zoomControl: true }).setView([22, 78], 3);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
       attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ",
       maxZoom: 16
     }).addTo(map);
-
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
       maxZoom: 16
     }).addTo(map);
 
-
     const markerLayer = L.layerGroup().addTo(map);
-    let allArticles = [];
-    let selectedCountry = null;
 
-    function resetView() {
+    function isIndiaArticle(a) {
+      const text = ((a.headline || "") + " " + (a.summary || "") + " " + ((a.countries || []).join(" "))).toLowerCase();
+      return INDIA_KEYWORDS.some(k => text.includes(k));
+    }
+
+    function timeAgo(dateStr) {
+      const ts = new Date(dateStr).getTime();
+      if (isNaN(ts)) return "";
+      const mins = Math.floor((Date.now() - ts) / 60000);
+      if (mins < 1) return "Just now";
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      return `${Math.floor(hrs / 24)}d ago`;
+    }
+
+    function markSynced() {
+      const el = document.getElementById("last-synced");
+      if (el) el.textContent = "Last synced: " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function selectRegion(region, btn) {
+      activeRegion = region;
       selectedCountry = null;
-      map.setView([22, 78], 3);
+      document.querySelectorAll(".region-pill").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const view = REGION_VIEWS[region];
+      if (view) map.flyTo(view.center, view.zoom, { duration: 1.0 });
       render();
     }
 
-      async function loadData() {
+    function resetView() {
+      selectedCountry = null;
+      activeRegion = "ALL";
+      document.getElementById("search-input").value = "";
+      document.querySelectorAll(".region-pill").forEach(p => p.classList.remove("active"));
+      const allBtn = document.querySelector('.region-pill[data-region="ALL"]');
+      if (allBtn) allBtn.classList.add("active");
+      map.flyTo([22, 78], 3, { duration: 0.8 });
+      render();
+    }
+
+    function matchesSearchAndRegion(a) {
+      const query = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const text = (
+        (a.headline || "") + " " +
+        (a.summary || "") + " " +
+        ((a.countries || []).join(" ")) + " " +
+        (a.source || "")
+      ).toLowerCase();
+
+      if (query && !text.includes(query)) return false;
+
+      if (activeRegion !== "ALL") {
+        const kws = REGION_VIEWS[activeRegion]?.keywords || [];
+        if (!kws.some(k => text.includes(k))) return false;
+      }
+      return true;
+    }
+
+    async function loadData() {
       try {
         const res = await fetch(API_URL, { redirect: "follow" });
         const data = await res.json();
         allArticles = Array.isArray(data) ? data : [];
-const indiaKeywords = ["india", "indian", "delhi", "mumbai", "modi", "rbi", "sebi", "rupee", "nifty", "sensex"];
-        const isIndia = (a) => {
-          const text = ((a.headline || "") + " " + (a.summary || "") + " " + ((a.countries || []).join(" "))).toLowerCase();
-          return indiaKeywords.some(k => text.includes(k));
-        };
 
         allArticles.sort((a, b) => {
-          const aIn = isIndia(a) ? 1 : 0;
-          const bIn = isIndia(b) ? 1 : 0;
+          const aIn = isIndiaArticle(a) ? 1 : 0;
+          const bIn = isIndiaArticle(b) ? 1 : 0;
           if (bIn !== aIn) return bIn - aIn;
           return new Date(b.publishedAt || b.importedAt) - new Date(a.publishedAt || a.importedAt);
-        });        console.log("Loaded articles:", allArticles.length);
+        });
+
         render();
         markSynced();
-
       } catch (err) {
         document.getElementById("feed").innerHTML =
           '<div class="loading">Could not load feed. Make sure your Web App URL is pasted correctly and deployed as "Anyone".</div>';
@@ -356,17 +408,15 @@ const indiaKeywords = ["india", "indian", "delhi", "mumbai", "modi", "rbi", "seb
         return true;
       });
 
-      // Group articles by country
       const countryCounts = {};
       filtered.forEach(a => {
-        a.countries.forEach(c => {
+        (a.countries || []).forEach(c => {
           if (c !== "Not identified" && COUNTRY_COORDS[c]) {
             countryCounts[c] = (countryCounts[c] || 0) + 1;
           }
         });
       });
 
-      // Draw glowing markers
       markerLayer.clearLayers();
       Object.entries(countryCounts).forEach(([country, count]) => {
         const isIndia = country === "India";
@@ -389,9 +439,8 @@ const indiaKeywords = ["india", "indian", "delhi", "mumbai", "modi", "rbi", "seb
         });
       });
 
-      // Update sidebar feed
       const displayed = selectedCountry
-        ? filtered.filter(a => a.countries.includes(selectedCountry))
+        ? filtered.filter(a => (a.countries || []).includes(selectedCountry))
         : filtered;
 
       document.getElementById("panelTitle").textContent = selectedCountry
@@ -406,20 +455,24 @@ const indiaKeywords = ["india", "indian", "delhi", "mumbai", "modi", "rbi", "seb
       }
 
       feedEl.innerHTML = displayed.map(a => {
+        const isInd = isIndiaArticle(a);
         const catClass = a.category === "Economics" ? "badge-eco" : "badge-geo";
         const confClass = a.confidence === "High" ? "badge-high" : (a.confidence === "Medium" ? "badge-med" : "badge-low");
+        const relTime = timeAgo(a.publishedAt || a.importedAt);
         return `
           <div class="card">
             <div class="card-meta">
+              <span class="badge ${isInd ? "badge-india" : "badge-global"}">${isInd ? "INDIA" : "GLOBAL"}</span>
               <span class="badge ${catClass}">${a.category}</span>
               <span class="badge ${confClass}">${a.confidence}</span>
               <span class="badge badge-tier">${a.tier}</span>
+              <span class="time-ago">${relTime}</span>
             </div>
             <h3><a href="${a.url}" target="_blank" rel="noopener">${a.headline}</a></h3>
             <p>${a.summary}</p>
             <div class="card-footer">
               <span>${a.source}</span>
-              <span>${a.countries.join(", ")}</span>
+              <span>${(a.countries || []).join(", ")}</span>
             </div>
           </div>
         `;
@@ -429,67 +482,8 @@ const indiaKeywords = ["india", "indian", "delhi", "mumbai", "modi", "rbi", "seb
     document.getElementById("categoryFilter").addEventListener("change", render);
     document.getElementById("confidenceFilter").addEventListener("change", render);
 
-loadData();
-// Auto-refresh live data every 10 minutes (600,000 ms)
-setInterval(loadData, 600000);
-let activeRegion = "ALL";
-
-const REGION_VIEWS = {
-  "ALL":          { center: [22, 60],   zoom: 2, keywords: [] },
-  "INDIA":        { center: [22.5, 79], zoom: 5, keywords: ["india", "indian", "delhi", "mumbai", "modi", "rbi", "sebi", "rupee", "nifty", "sensex", "bharat"] },
-  "INDO-PACIFIC": { center: [15, 115],  zoom: 4, keywords: ["china", "japan", "taiwan", "indo-pacific", "australia", "korea", "asean", "south china sea"] },
-  "MIDDLE EAST":  { center: [27, 45],   zoom: 5, keywords: ["iran", "israel", "saudi", "uae", "qatar", "gaza", "red sea", "middle east", "gulf"] },
-  "EUROPE":       { center: [50, 15],   zoom: 4, keywords: ["russia", "ukraine", "eu", "europe", "uk", "germany", "france", "nato"] },
-  "AMERICAS":     { center: [38, -95],  zoom: 4, keywords: ["us", "usa", "united states", "trump", "fed", "washington", "tariff", "america"] }
-};
-
-function selectRegion(region, btn) {
-  activeRegion = region;
-  document.querySelectorAll(".region-pill").forEach(p => p.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-
-  // Smooth fly-to if your Leaflet map variable is named `map`
-  const view = REGION_VIEWS[region];
-  if (typeof map !== "undefined" && view) {
-    map.flyTo(view.center, view.zoom, { duration: 1.0 });
-  }
-  render();
-}
-
-function timeAgo(dateStr) {
-  const ts = new Date(dateStr).getTime();
-  if (isNaN(ts)) return "";
-  const mins = Math.floor((Date.now() - ts) / 60000);
-  if (mins < 1) return "Just now";
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  return `${Math.floor(hrs / 24)}d ago`;
-}
-
-function matchesSearchAndRegion(a) {
-  const query = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
-  const text = (
-    (a.headline || "") + " " +
-    (a.summary || "") + " " +
-    ((a.countries || []).join(" ")) + " " +
-    (a.source || "")
-  ).toLowerCase();
-
-  if (query && !text.includes(query)) return false;
-
-  if (activeRegion !== "ALL") {
-    const kws = REGION_VIEWS[activeRegion]?.keywords || [];
-    if (!kws.some(k => text.includes(k))) return false;
-  }
-  return true;
-}
-
-function markSynced() {
-  const el = document.getElementById("last-synced");
-  if (el) el.textContent = "Last synced: " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-}
-
+    loadData();
+    setInterval(loadData, 600000);
   </script>
 </body>
 </html>
