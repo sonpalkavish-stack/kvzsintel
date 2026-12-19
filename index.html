@@ -462,33 +462,27 @@
     ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.25); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); }
 
-            @media (max-width: 768px) {
-      body {
+          @media (max-width: 768px) {
+      html, body {
         height: 100dvh;
         height: 100vh;
         overflow: hidden;
       }
 
-      /* Compact single-bar mobile header */
       header {
-        padding: 5px 8px;
+        padding: 6px 8px;
         gap: 4px;
         flex-direction: column;
         align-items: stretch;
       }
 
       .brand {
-        font-size: 0.85rem;
+        font-size: 0.9rem;
         line-height: 1.1;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
       }
 
       .brand span {
         font-size: 0.55rem;
-        padding-left: 4px;
-        opacity: 0.8;
       }
 
       .controls {
@@ -497,129 +491,80 @@
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        gap: 4px;
-        padding-bottom: 1px;
+        gap: 5px;
       }
       .controls::-webkit-scrollbar { display: none; }
 
       .controls button,
       .controls select {
         flex-shrink: 0;
-        font-size: 0.62rem;
-        padding: 3px 7px;
-        min-height: 26px;
-        line-height: 1.1;
+        font-size: 0.65rem;
+        padding: 4px 8px;
+        min-height: 28px;
       }
 
       .sync-bar {
-        font-size: 0.58rem;
-        line-height: 1.1;
-        display: flex;
+        font-size: 0.6rem;
         justify-content: space-between;
-        align-items: center;
         width: 100%;
       }
 
       .refresh-btn {
-        min-height: 22px;
-        padding: 2px 7px;
-        font-size: 0.58rem;
+        min-height: 24px;
+        padding: 2px 8px;
+        font-size: 0.6rem;
       }
 
-      /* Slim markets ticker */
       .markets-bar {
-        padding: 3px 8px;
-        gap: 5px;
+        padding: 4px 8px;
+        gap: 6px;
         -webkit-overflow-scrolling: touch;
       }
 
       .mkt-chip {
-        padding: 2px 6px;
-        font-size: 0.58rem;
-        gap: 4px;
+        padding: 3px 7px;
+        font-size: 0.6rem;
       }
 
       .main {
         flex-direction: column;
         flex: 1;
         min-height: 0;
+        overflow: hidden;
       }
 
-      /* Smaller map (30%) so articles get 70% of the screen */
       #map {
         width: 100%;
-        height: 30%;
-        min-height: 165px;
+        height: 36%;
+        min-height: 190px;
         flex: none;
+        position: relative;
+        z-index: 1;
       }
 
-      #sidebar {
-        width: 100%;
-        height: 70%;
-        flex: 1;
-        min-height: 0;
-        border-left: none;
-        border-top: 1px solid var(--border-subtle);
-        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45);
+      /* CRITICAL FIX: Hide the stretched legend box that was blocking the whole left side */
+      .alarm-legend,
+      .legend,
+      .map-legend,
+      [class*="legend"] {
+        display: none !important;
+        top: auto !important;
+        bottom: auto !important;
+        height: auto !important;
+        pointer-events: none !important;
       }
 
-      .sidebar-header {
-        padding: 6px 10px;
-        font-size: 0.64rem;
+      /* Shrink the + / - zoom buttons and keep them inside the map corner */
+      .leaflet-top.leaflet-left {
+        top: 6px !important;
+        bottom: auto !important;
+        left: 6px !important;
       }
-
-      .controls-panel {
-        padding: 6px 8px;
-        gap: 5px;
-      }
-
-      .search-input {
-        font-size: 16px; /* stops iOS zoom on tap */
-        padding: 5px 8px;
-      }
-
-      .region-pills {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 1px;
-        gap: 4px;
-      }
-      .region-pills::-webkit-scrollbar { display: none; }
-
-      .region-pill {
-        flex-shrink: 0;
-        padding: 4px 9px;
-        font-size: 0.6rem;
-        min-height: 26px;
-      }
-
-      /* Scrollable articles feed */
-      #feed {
-        padding: 8px;
-        gap: 7px;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .card {
-        padding: 9px 10px;
-      }
-
-      .card h3 {
-        font-size: 0.84rem;
-        line-height: 1.25;
-      }
-
-      .card p {
-        font-size: 0.72rem;
-        line-height: 1.35;
-      }
-
-      /* Hide/shrink map overlays so the smaller map stays readable */
-      .alarm-legend {
-        display: none;
+      .leaflet-control-zoom a {
+        width: 26px !important;
+        height: 26px !important;
+        line-height: 26px !important;
+        font-size: 14px !important;
       }
 
       .adsb-control-box {
@@ -628,26 +573,69 @@
         gap: 3px;
       }
 
-      .adsb-control-box select,
-      .adsb-control-box button {
-        font-size: 9px;
-        padding: 2px 4px;
+      /* Make the bottom news feed panel cleanly scrollable */
+      #sidebar {
+        width: 100%;
+        height: 64%;
+        flex: 1;
+        min-height: 0;
+        border-left: none;
+        border-top: 1px solid var(--border-subtle);
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar-header {
+        padding: 6px 10px;
+        font-size: 0.66rem;
+      }
+
+      .controls-panel {
+        padding: 6px 8px;
+        gap: 5px;
+      }
+
+      .search-input {
+        font-size: 16px;
+        padding: 6px 9px;
+      }
+
+      .region-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 5px;
+      }
+      .region-pills::-webkit-scrollbar { display: none; }
+
+      .region-pill {
+        flex-shrink: 0;
+        padding: 4px 10px;
+        font-size: 0.62rem;
+        min-height: 28px;
+      }
+
+      #feed {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 8px;
+        gap: 8px;
+      }
+
+      .card {
+        padding: 9px 10px;
       }
 
       .leaflet-popup-content-wrapper {
         max-width: 82vw;
       }
-      .leaflet-popup-content {
-        margin: 8px 10px;
-        font-size: 11px;
-        line-height: 1.35;
-      }
-
-      .leaflet-top.leaflet-left {
-        top: auto;
-        bottom: 8px;
-      }
     }
+
 
     /* Global Markets Telemetry Ticker Bar */
     .markets-bar {
