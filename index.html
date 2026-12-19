@@ -30,6 +30,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
+          /* Dim satellite imagery so cyan/amber/red radar markers stand out cleanly */
+    .leaflet-tile-pane {
+      filter: brightness(0.58) contrast(1.12) saturate(0.75);
+    }
+
     :root {
       --bg-void: #030712;
       --bg-panel: rgba(10, 16, 30, 0.78);
@@ -515,14 +520,30 @@
     let selectedCountry = null;
     let activeRegion = "ALL";
 
-    const map = L.map("map", { zoomControl: true }).setView([22, 78], 3);
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-      attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ",
-      maxZoom: 16
+    // Lock map to one single world (stops horizontal & vertical scrolling past edges)
+    const worldBounds = L.latLngBounds(
+      L.latLng(-85, -180),
+      L.latLng(85, 180)
+    );
+
+    const map = L.map('map', {
+      center: [22, 78],
+      zoom: 3,
+      minZoom: 2,
+      maxZoom: 18,
+      maxBounds: worldBounds,
+      maxBoundsViscosity: 1.0, // Hard stop at the edges (no bouncing past)
+      worldCopyJump: false
+    });
+
+    // Tactical Satellite Basemap (Esri World Imagery)
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 18,
+      noWrap: true,        // Prevents the world from repeating side-by-side
+      bounds: worldBounds  // Stops loading empty tiles outside the world
     }).addTo(map);
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 16
-    }).addTo(map);
+
 
     const markerLayer = L.layerGroup().addTo(map);
 
