@@ -471,6 +471,8 @@
         height: 100dvh;
         height: 100vh;
         overflow: hidden;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        box-sizing: border-box;
       }
 
       header {
@@ -639,11 +641,11 @@
         max-width: 82vw;
       }
                   /* Hide Briefs button on desktop, style it cleanly on mobile */
-      #news-toggle,
+    #news-toggle,
       .news-toggle {
         display: block;
         width: 100%;
-        padding: 8px;
+        padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
         background: #0f172a;
         color: #e2e8f0;
         border: none;
@@ -653,9 +655,9 @@
         letter-spacing: 0.05em;
         cursor: pointer;
         flex-shrink: 0;
-        z-index: 10;
+        position: relative;
+        z-index: 50;
       }
-
       /* When Briefs are collapsed: hide sidebar and let map fill the screen */
       body.briefs-hidden #sidebar {
         display: none !important;
