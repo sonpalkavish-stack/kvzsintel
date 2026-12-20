@@ -666,6 +666,7 @@
   <header>
     <div class="brand">KvZsIntel <span>Live Geopolitical & Economic Map</span></div>
     <div class="controls">
+      <button id="notams-btn" onclick="toggleNotams()">✈ NOTAMS: OFF</button>
       <button id="cables-btn" onclick="toggleCables()">CABLES: OFF</button>
       <button id="toggleChokeBtn" class="choke-toggle-btn off" onclick="toggleChokepoints()">⚓ CHOKEPOINTS: OFF</button>
       <button id="toggleAlarmsBtn" class="alert-toggle-btn" onclick="toggleAlarms()">⚠ ALERTS: ON</button>
@@ -1506,7 +1507,13 @@
           "importanceFilter": "1",
           "countryFilter": "in,us,eu,gb,jp,cn"
         }
+          </script>
+      </div>
+    </div>
+  </div>
+
               // === LIVE LAYER: Major NOTAMs / Airspace Closures ===
+  <script>
     const notamsLayer = L.layerGroup();
     let notamsLoaded = false;
     let notamsVisible = false;
@@ -1574,8 +1581,5 @@
     }
 
         </script>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
