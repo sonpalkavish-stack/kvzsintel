@@ -1506,6 +1506,73 @@
           "importanceFilter": "1",
           "countryFilter": "in,us,eu,gb,jp,cn"
         }
+              // === LIVE LAYER: Major NOTAMs / Airspace Closures ===
+    const notamsLayer = L.layerGroup();
+    let notamsLoaded = false;
+    let notamsVisible = false;
+
+    async function toggleNotams() {
+      const btn = document.getElementById("notams-btn");
+      notamsVisible = !notamsVisible;
+
+      if (btn) {
+        btn.textContent = notamsVisible ? "✈ NOTAMS: ON" : "✈ NOTAMS: OFF";
+        btn.style.borderColor = notamsVisible ? "#ef4444" : "";
+        btn.style.color = notamsVisible ? "#fca5a5" : "";
+      }
+
+      if (!notamsVisible) {
+        map.removeLayer(notamsLayer);
+        return;
+      }
+
+      if (!notamsLoaded) {
+        if (btn) btn.textContent = "✈ NOTAMS: LOADING...";
+        try {
+          const res = await fetch(`${API_URL}?mode=notams`, { redirect: "follow" });
+          const data = await res.json();
+          const list = Array.isArray(data.notams) ? data.notams : [];
+
+          notamsLayer.clearLayers();
+          list.forEach(n => {
+            const color =
+              n.type === "closure" ? "#ef4444" :
+              n.type === "missile" ? "#f97316" :
+              "#facc15";
+
+            L.circle(n.coords, {
+              radius: n.radius || 250000,
+              color: color,
+              weight: 1.8,
+              dashArray: "6, 6",
+              fillColor: color,
+              fillOpacity: 0.14
+            })
+              .bindTooltip(`<strong>✈ ${n.name}</strong><br>${n.type.toUpperCase()}`, { direction: "top" })
+              .bindPopup(`
+                <div style="font-family:monospace;font-size:12px;line-height:1.45;max-width:240px;">
+                  <b style="color:${color};">✈ ${n.name}</b><br>
+                  <b>Status:</b> ${n.type.toUpperCase()}${n.auto ? " (Auto-detected)" : ""}<br>
+                  <span>${n.reason}</span><br>
+                  ${n.url ? `<a href="${n.url}" target="_blank" style="color:#38bdf8;">Source ↗</a>` : ""}
+                </div>
+              `)
+              .addTo(notamsLayer);
+          });
+
+          notamsLoaded = true;
+        } catch (err) {
+          console.error("NOTAMs load failed:", err);
+          if (btn) btn.textContent = "✈ NOTAMS: ERR";
+          notamsVisible = false;
+          return;
+        }
+        if (btn) btn.textContent = "✈ NOTAMS: ON";
+      }
+
+      notamsLayer.addTo(map);
+    }
+
         </script>
       </div>
     </div>
