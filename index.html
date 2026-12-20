@@ -1020,27 +1020,6 @@
         <span id="articleCount">Loading...</span>
           <!-- your existing briefs list ends here -->
   <div id="briefs-list">...</div>
-
-  <!-- PASTE ECONOMIC CALENDAR RIGHT HERE -->
-  <div class="tv-cal-wrap" style="width:100%; height:320px; max-height:320px; overflow:hidden; flex-shrink:0; margin-top:12px;">
-    <div class="tradingview-widget-container" style="width:100%; height:320px;">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
-      {
-        "colorTheme": "dark",
-        "isTransparent": true,
-        "width": "100%",
-        "height": "320",
-        "locale": "en",
-        "importanceFilter": "0,1",
-        "countryFilter": "in,us,eu,gb,jp,cn"
-      }
-      </script>
-    </div>
-  </div>
-
-</div> <!-- closing </div> of #news-panel -->
-
       </div>
       <div class="controls-panel">
         <input
@@ -1872,6 +1851,34 @@ async function toggleCables() {
 
   </script>
   
+<!-- Floating Toggle Button (tiny, stays out of the way) -->
+<button id="econ-toggle-btn" onclick="toggleEconCal()" title="Economic Calendar">
+  📅 ECON
+</button>
+
+<!-- Closeable Popup Card (hidden by default) -->
+<div id="econ-cal-popup" style="display:none;">
+  <div class="econ-cal-header">
+    <span>MACRO CALENDAR</span>
+    <button onclick="toggleEconCal()" aria-label="Close">✕</button>
+  </div>
+  <div class="econ-cal-body">
+    <div class="tradingview-widget-container" style="width:100%; height:100%;">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+      {
+        "colorTheme": "dark",
+        "isTransparent": true,
+        "width": "100%",
+        "height": "280",
+        "locale": "en",
+        "importanceFilter": "1",
+        "countryFilter": "in,us,eu,gb,jp,cn"
+      }
+      </script>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
