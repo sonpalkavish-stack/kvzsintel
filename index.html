@@ -31,6 +31,78 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
+      #econ-toggle-btn {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 2000;
+  background: rgba(11, 15, 25, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+#econ-toggle-btn:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+#econ-cal-popup {
+  position: fixed;
+  bottom: 54px;
+  left: 18px;
+  width: 300px;
+  height: 316px;
+  z-index: 2001;
+  background: #0b0f19;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.econ-cal-header {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  background: #111827;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.econ-cal-header button {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.econ-cal-header button:hover {
+  color: #f87171;
+}
+
+.econ-cal-body {
+  width: 100%;
+  height: 282px;
+  overflow: hidden;
+}
+.econ-cal-body iframe {
+  width: 100% !important;
+  height: 282px !important;
+  max-height: 282px !important;
+}
+
       .mil-plane-icon {
   display: flex;
   align-items: center;
@@ -1044,6 +1116,12 @@
   </div>
 
   <script>
+    function toggleEconCal() {
+  const popup = document.getElementById('econ-cal-popup');
+  if (!popup) return;
+  popup.style.display = (popup.style.display === 'none' || popup.style.display === '') ? 'block' : 'none';
+}
+
     const API_URL = "https://script.google.com/macros/s/AKfycby41mOJmyz8HpTcNm45u4I6ua4qhTYldnxZnC6Z0v6BfFrZRX9ceesU9kgFZnNzaISSjA/exec";
 
     const COUNTRY_COORDS = {
