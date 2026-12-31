@@ -21,286 +21,359 @@
   <meta name="twitter:image" content="https://sonpalkavish-stack.github.io/kvzsintel/preview.png">
 
   <!-- Browser Tab Icon (Favicon) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23030712'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%2338bdf8' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305080f'/%3E%3Ccircle cx='50' cy='50' r='28' fill='none' stroke='%2338bdf8' stroke-width='6'/%3E%3Cline x1='50' y1='10' x2='50' y2='90' stroke='%2338bdf8' stroke-width='3' opacity='0.5'/%3E%3Cline x1='10' y1='50' x2='90' y2='50' stroke='%2338bdf8' stroke-width='3' opacity='0.5'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%2338bdf8'/%3E%3C/svg%3E">
 
-  <title>KvZsIntel — Live Geopolitical & Economic Intelligence</title>
+  <title>KvZsIntel — Operations & Geopolitical Intelligence Terminal</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
   <style>
-    .tv-markets-static {
-      width: 100%;
-      min-height: 74px;
-      height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      z-index: 940;
-      background: #0b0f19;
-      flex-shrink: 0;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    }
-    .tv-markets-static .tradingview-widget-container {
-      width: 100%;
-      height: 74px;
-    }
-    .tv-markets-static iframe {
-      width: 100% !important;
-      height: 74px !important;
-    }
-
-    #econ-toggle-btn {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      z-index: 2000;
-      background: rgba(11, 15, 25, 0.9);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-    }
-    #econ-toggle-btn:hover {
-      border-color: #38bdf8;
-      color: #ffffff;
-    }
-
-    #econ-cal-popup {
-      position: fixed;
-      bottom: 54px;
-      left: 18px;
-      width: 300px;
-      height: 316px;
-      z-index: 2001;
-      background: #0b0f19;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-    }
-
-    .econ-cal-header {
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-      background: #111827;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-      color: #cbd5e1;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-    }
-
-    .econ-cal-header button {
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 14px;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-    .econ-cal-header button:hover {
-      color: #f87171;
-    }
-
-    .econ-cal-body {
-      width: 100%;
-      height: 282px;
-      overflow: hidden;
-    }
-    .econ-cal-body iframe {
-      width: 100% !important;
-      height: 282px !important;
-      max-height: 282px !important;
-    }
-
-    .mil-plane-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      line-height: 1;
-      color: #38bdf8;
-      text-shadow: 0 0 6px rgba(56, 189, 248, 0.85);
-      transition: transform 0.3s linear;
-    }
-    .mil-plane-icon.emergency {
-      color: #ff3b3b;
-      text-shadow: 0 0 8px rgba(255, 59, 59, 0.95);
-    }
-    .adsb-control-box {
-      background: rgba(10, 14, 23, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 6px;
-      padding: 6px 8px;
-      color: #e2e8f0;
-      font-family: monospace;
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      backdrop-filter: blur(6px);
-    }
-    .adsb-control-box select,
-    .adsb-control-box button {
-      background: #0f172a;
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 4px;
-      padding: 2px 6px;
-      font-family: monospace;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    @keyframes quakePulse {
-      0%   { opacity: 0.9; transform: scale(1); }
-      50%  { opacity: 0.35; transform: scale(1.25); }
-      100% { opacity: 0.9; transform: scale(1); }
-    }
-    .quake-major {
-      animation: quakePulse 2s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    /* Dim satellite imagery so cyan/amber/red radar markers stand out cleanly */
-    .leaflet-tile-pane {
-      filter: brightness(0.58) contrast(1.12) saturate(0.75);
-    }
-
     :root {
-      --bg-void: #030712;
-      --bg-panel: rgba(10, 16, 30, 0.78);
-      --bg-card: rgba(15, 23, 42, 0.65);
-      --border-subtle: rgba(148, 163, 184, 0.12);
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --accent-cyan: #38bdf8;
-      --accent-emerald: #10b981;
-      --accent-purple: #a855f7;
-      --accent-pink: #ec4899;
-      --accent-amber: #f59e0b;
-      --accent-red: #ef4444;
-      --text-primary: #f8fafc;
-      --text-muted: #94a3b8;
-      --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg-void: #05080f;
+      --bg-surface: #0a0f18;
+      --bg-panel: #0c121e;
+      --bg-elevated: #111928;
+      --bg-hover: #162033;
+      --line: rgba(148, 163, 184, 0.14);
+      --line-strong: rgba(148, 163, 184, 0.28);
+      --line-accent: rgba(56, 189, 248, 0.48);
+
+      --text-hi: #f1f5f9;
+      --text-mid: #cbd5e1;
+      --text-lo: #7f8ea3;
+      --text-dim: #526074;
+
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --orange: #f97316;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --pink: #ec4899;
+
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
+    html, body {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-void);
+      color: var(--text-hi);
       font-family: var(--font-sans);
-      background: radial-gradient(circle at 20% 20%, #0c182e 0%, var(--bg-void) 70%);
-      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
       display: flex;
       flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
     }
 
+    /* ================= TOP COMMAND HEADER ================= */
     header {
-      background: rgba(5, 10, 22, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
-      padding: 10px 20px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--line);
+      padding: 0 12px;
+      height: 44px;
+      min-height: 44px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
       z-index: 1000;
+      flex-shrink: 0;
     }
 
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-cyan);
-      text-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-    .brand span {
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-weight: 400;
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      padding-left: 10px;
-      border-left: 1px solid var(--border-subtle);
+      flex-shrink: 0;
     }
 
-    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-
-    select, button {
-      font-family: var(--font-mono);
-      background: rgba(15, 23, 42, 0.85);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    button:hover, select:hover {
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
-    }
-
-    .sync-bar {
+    .brand {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-hi);
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+      display: inline-block;
+    }
+    .brand-slash {
+      color: var(--cyan);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.78rem;
+      opacity: 0.85;
     }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e, 0 0 20px rgba(34, 197, 94, 0.5);
-      animation: livePulse 1.8s ease-in-out infinite;
-    }
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-    .refresh-btn {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--accent-cyan);
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .refresh-btn:hover {
-      background: rgba(56, 189, 248, 0.18);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+    .brand-sub {
+      color: var(--text-lo);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-left: 10px;
+      border-left: 1px solid var(--line);
+      white-space: nowrap;
     }
 
-    .main { display: flex; flex: 1; overflow: hidden; position: relative; min-height: 0; }
+    .layer-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .layer-controls::-webkit-scrollbar { display: none; }
+
+    .ctrl-btn, .ctrl-select {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: var(--bg-panel);
+      color: var(--text-mid);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ctrl-btn:hover, .ctrl-select:hover {
+      background: var(--bg-hover);
+      border-color: var(--line-strong);
+      color: var(--text-hi);
+    }
+    .ctrl-btn .ind {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      flex-shrink: 0;
+    }
+    .ctrl-btn.on {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+    }
+    .ctrl-btn.on .ind { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+    .ctrl-btn.on-red {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+    .ctrl-btn.on-red .ind { background: var(--red); box-shadow: 0 0 6px var(--red); }
+    .ctrl-btn.on-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+    .ctrl-btn.on-amber .ind { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+
+    .ctrl-select {
+      padding-right: 6px;
+      color: var(--text-mid);
+      outline: none;
+    }
+
+    .ops-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .dual-clock {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-lo);
+      padding: 0 9px;
+      height: 26px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--bg-void);
+      white-space: nowrap;
+    }
+    .dual-clock b { color: var(--text-hi); font-weight: 600; }
+    .clock-sep { width: 1px; height: 11px; background: var(--line); }
+
+    .sync-status {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-lo);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 7px rgba(16, 185, 129, 0.75);
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    .live-dot.syncing {
+      background: var(--amber);
+      box-shadow: 0 0 7px rgba(245, 158, 11, 0.75);
+    }
+    .live-dot.error {
+      background: var(--red);
+      box-shadow: 0 0 7px rgba(239, 68, 68, 0.75);
+      animation: none;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ================= STATIC MARKETS & TELEMETRY STRIP ================= */
+    .ops-strip {
+      background: #070b13;
+      border-bottom: 1px solid var(--line);
+      height: 74px;
+      min-height: 74px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 950;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .tv-strip-wrap {
+      flex: 1;
+      min-width: 0;
+      height: 74px;
+      overflow: hidden;
+    }
+    .tv-strip-wrap .tradingview-widget-container,
+    .tv-strip-wrap iframe {
+      width: 100% !important;
+      height: 74px !important;
+    }
+    .ops-strip::-webkit-scrollbar { display: none; }
+
+    .markets-static {
+      display: flex;
+      align-items: stretch;
+      height: 100%;
+      flex-shrink: 0;
+    }
+    .mkt-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      border-right: 1px solid var(--line);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      height: 100%;
+    }
+    .mkt-cell:first-child { padding-left: 2px; }
+    .mkt-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-lo);
+      text-transform: uppercase;
+    }
+    .mkt-price {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-hi);
+      font-variant-numeric: tabular-nums;
+    }
+    .mkt-delta {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mkt-up { color: #34d399; background: rgba(16, 185, 129, 0.12); }
+    .mkt-down { color: #f87171; background: rgba(239, 68, 68, 0.12); }
+    .mkt-flat { color: var(--text-lo); background: rgba(148, 163, 184, 0.08); }
+
+    .mkt-feed-tag {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.07em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .telemetry-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+    .tele-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .tele-key {
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    .tele-val {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-hi);
+      font-variant-numeric: tabular-nums;
+    }
+    .tele-val.alert { color: #f87171; }
+    .tele-val.warn { color: #fbbf24; }
+    .tele-val.info { color: var(--cyan); }
+
+    /* ================= MAIN WORKSPACE ================= */
+    .main {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
 
     #map {
       flex: 1;
@@ -308,179 +381,460 @@
       background: var(--bg-void);
       position: relative;
     }
-    #map::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at center, transparent 58%, rgba(3, 7, 18, 0.65) 100%);
-      z-index: 400;
+    /* Subtle filter only in satellite mode so dark vector tiles stay ultra-fast */
+    #map.sat-mode .leaflet-tile-pane {
+      filter: brightness(0.58) contrast(1.12) saturate(0.75);
     }
 
-    #sidebar {
-      width: 420px;
-      max-width: 100%;
+    .map-overlay-legend {
+      position: absolute;
+      bottom: 50px;
+      left: 12px;
+      z-index: 600;
+      background: rgba(7, 11, 19, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      color: var(--text-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .legend-row { display: flex; align-items: center; gap: 7px; }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    .adsb-control-box {
+      background: rgba(7, 11, 19, 0.92);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      padding: 5px 7px;
+      color: var(--text-mid);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      backdrop-filter: blur(8px);
+    }
+    .adsb-control-box select,
+    .adsb-control-box button {
       background: var(--bg-panel);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-left: 1px solid var(--border-subtle);
-      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.45);
+      color: var(--cyan);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+    .adsb-control-box button:hover,
+    .adsb-control-box select:hover {
+      border-color: var(--cyan);
+    }
+
+    /* Leaflet overrides for clean ops look */
+    .leaflet-control-zoom a {
+      background: rgba(10, 15, 24, 0.92) !important;
+      color: var(--text-mid) !important;
+      border-color: var(--line) !important;
+      border-radius: 2px !important;
+      width: 26px !important;
+      height: 26px !important;
+      line-height: 25px !important;
+      font-size: 14px !important;
+    }
+    .leaflet-control-zoom a:hover {
+      background: var(--bg-hover) !important;
+      color: var(--cyan) !important;
+    }
+    .leaflet-tooltip {
+      font-family: var(--font-mono) !important;
+      font-size: 0.68rem !important;
+      background: rgba(7, 11, 19, 0.95) !important;
+      color: var(--text-hi) !important;
+      border: 1px solid var(--line-accent) !important;
+      border-radius: 3px !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+      padding: 5px 8px !important;
+    }
+    .leaflet-tooltip-top:before { border-top-color: var(--line-accent) !important; }
+    .leaflet-popup-content-wrapper {
+      background: rgba(9, 14, 23, 0.97) !important;
+      color: var(--text-hi) !important;
+      border: 1px solid var(--line-strong) !important;
+      border-radius: 4px !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7) !important;
+    }
+    .leaflet-popup-tip { background: rgba(9, 14, 23, 0.97) !important; }
+    .leaflet-control-attribution {
+      background: rgba(5, 8, 15, 0.7) !important;
+      color: var(--text-dim) !important;
+      font-size: 9px !important;
+    }
+    .leaflet-control-attribution a { color: var(--text-lo) !important; }
+
+    /* ================= RIGHT INTEL SIDEBAR ================= */
+    #sidebar {
+      width: 410px;
+      max-width: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       z-index: 500;
+      flex-shrink: 0;
     }
 
     .sidebar-header {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(3, 7, 18, 0.45);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-cyan);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #080d16;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    #panelTitle {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .country-clear-btn {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      padding: 1px 6px;
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .country-clear-btn:hover { background: rgba(245, 158, 11, 0.25); }
+
+    .sidebar-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
     #articleCount {
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-lo);
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-action-btn {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-lo);
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .mini-action-btn:hover {
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.4);
     }
 
     .controls-panel {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      background: rgba(5, 10, 22, 0.55);
+      gap: 7px;
+      background: var(--bg-panel);
+      flex-shrink: 0;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
     }
     .search-input {
       width: 100%;
       font-family: var(--font-mono);
-      background: rgba(3, 7, 18, 0.8);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      background: var(--bg-void);
+      border: 1px solid var(--line);
+      color: var(--text-hi);
+      padding: 6px 28px 6px 10px;
+      border-radius: 3px;
+      font-size: 0.72rem;
       outline: none;
-      transition: all 0.2s ease;
+      transition: border-color 0.14s ease;
     }
-    .search-input::placeholder { color: #475569; }
+    .search-input::placeholder { color: var(--text-dim); }
     .search-input:focus {
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+      border-color: var(--cyan);
+    }
+    .kbd-hint {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      color: var(--text-dim);
+      border: 1px solid var(--line);
+      padding: 0 4px;
+      border-radius: 2px;
+      pointer-events: none;
     }
 
-    .region-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .time-chips {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .time-chip {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 7px;
+      border: none;
+      border-right: 1px solid var(--line);
+      background: var(--bg-void);
+      color: var(--text-lo);
+      cursor: pointer;
+    }
+    .time-chip:last-child { border-right: none; }
+    .time-chip:hover { color: var(--text-hi); background: var(--bg-elevated); }
+    .time-chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+    }
+
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
     .region-pill {
       font-family: var(--font-mono);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: #cbd5e1;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      letter-spacing: 0.03em;
+      background: var(--bg-void);
+      border: 1px solid var(--line);
+      color: var(--text-lo);
+      padding: 3px 7px;
+      border-radius: 2px;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s ease;
     }
     .region-pill:hover {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.4);
-      color: #fff;
+      border-color: var(--line-strong);
+      color: var(--text-hi);
+      background: var(--bg-elevated);
+    }
+    .region-pill .pill-n {
+      color: var(--text-dim);
+      font-size: 0.56rem;
+      font-variant-numeric: tabular-nums;
     }
     .region-pill.active {
-      background: var(--accent-cyan);
-      border-color: var(--accent-cyan);
-      color: #020617;
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #030712;
       font-weight: 700;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+    .region-pill.active .pill-n {
+      color: rgba(3, 7, 18, 0.72);
     }
 
+    /* ================= INTEL BRIEF CARDS ================= */
     #feed {
       flex: 1;
       overflow-y: auto;
-      padding: 12px 14px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    @keyframes cardSlideIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      gap: 7px;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid rgba(56, 189, 248, 0.25);
-      border-radius: 8px;
-      padding: 13px 14px;
-      animation: cardSlideIn 0.28s ease-out both;
-      transition: all 0.2s ease;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-left: 2px solid rgba(56, 189, 248, 0.35);
+      border-radius: 3px;
+      padding: 10px 11px;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
+    .card.is-india { border-left-color: rgba(249, 115, 22, 0.65); }
+    .card.is-high { border-left-color: rgba(16, 185, 129, 0.65); }
     .card:hover {
-      background: rgba(20, 31, 56, 0.85);
-      border-color: rgba(56, 189, 248, 0.35);
-      border-left-color: var(--accent-cyan);
-      transform: translateX(2px);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+      background: var(--bg-elevated);
+      border-color: var(--line-strong);
+      border-left-color: var(--cyan);
     }
 
     .card-meta {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-family: var(--font-mono);
     }
     .badge {
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 1px 5px;
+      border-radius: 2px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      font-size: 0.6rem;
+      font-size: 0.56rem;
     }
-    .badge-india { background: rgba(249, 115, 22, 0.14); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.38); }
-    .badge-global { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32); }
-    .badge-geo { background: rgba(29, 78, 216, 0.3); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); }
-    .badge-eco { background: rgba(4, 120, 87, 0.3); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
-    .badge-dom { background: rgba(124, 58, 237, 0.3); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
-    .badge-ent { background: rgba(219, 39, 119, 0.28); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.45); }
-    .badge-high { background: rgba(21, 128, 61, 0.25); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
-    .badge-med { background: rgba(180, 83, 9, 0.25); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
-    .badge-low { background: rgba(153, 27, 27, 0.3); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
-    .badge-tier { background: rgba(51, 65, 85, 0.45); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.2); }
+    .badge-india { background: rgba(249, 115, 22, 0.12); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.35); }
+    .badge-global { background: rgba(56, 189, 248, 0.08); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.25); }
+    .badge-geo { background: rgba(59, 130, 246, 0.14); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .badge-eco { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-dom { background: rgba(168, 85, 247, 0.14); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+    .badge-ent { background: rgba(236, 72, 153, 0.14); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.35); }
+    .badge-high { background: rgba(16, 185, 129, 0.1); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
+    .badge-med { background: rgba(245, 158, 11, 0.1); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-low { background: rgba(239, 68, 68, 0.12); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-tier { background: rgba(30, 41, 59, 0.6); color: var(--text-mid); border: 1px solid var(--line); }
 
-    .time-ago { margin-left: auto; color: var(--text-muted); font-size: 0.65rem; }
+    .time-ago { margin-left: auto; color: var(--text-lo); font-size: 0.59rem; font-variant-numeric: tabular-nums; }
+    .time-ago.fresh { color: #34d399; font-weight: 600; }
 
-    .card h3 { font-size: 0.94rem; font-weight: 600; line-height: 1.38; margin-bottom: 6px; }
-    .card h3 a { color: var(--text-primary); text-decoration: none; transition: color 0.15s; }
-    .card h3 a:hover { color: var(--accent-cyan); }
-    .card p { font-size: 0.79rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 9px; }
+    .card h3 {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 5px;
+      color: var(--text-hi);
+    }
+    .card h3 a { color: inherit; text-decoration: none; }
+    .card h3 a:hover { color: var(--cyan); }
+    .card p {
+      font-size: 0.74rem;
+      color: var(--text-lo);
+      line-height: 1.44;
+      margin-bottom: 7px;
+    }
     .card-footer {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
-      color: #64748b;
+      font-size: 0.6rem;
+      color: var(--text-dim);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      padding-top: 7px;
+      padding-top: 6px;
       border-top: 1px solid rgba(148, 163, 184, 0.08);
     }
+    .card-loc-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-lo);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-align: right;
+    }
+    .card-loc-btn:hover { color: var(--cyan); }
 
-    .loading { font-family: var(--font-mono); padding: 28px 16px; text-align: center; color: var(--text-muted); font-size: 0.8rem; }
+    /* Skeleton loading state */
+    .skel-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skel-line {
+      height: 9px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(148,163,184,0.06) 25%, rgba(148,163,184,0.14) 50%, rgba(148,163,184,0.06) 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.3s ease-in-out infinite;
+    }
+    @keyframes skelShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .empty-state {
+      font-family: var(--font-mono);
+      padding: 28px 14px;
+      text-align: center;
+      color: var(--text-lo);
+      font-size: 0.72rem;
+    }
+
+    /* ================= MAP MARKERS ================= */
+    .mil-plane-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      color: var(--cyan);
+      text-shadow: 0 0 6px rgba(56, 189, 248, 0.85);
+      transition: transform 0.3s linear;
+    }
+    .mil-plane-icon.emergency {
+      color: #ff3b3b;
+      text-shadow: 0 0 8px rgba(255, 59, 59, 0.95);
+    }
+
+    @keyframes quakePulse {
+      0%   { opacity: 0.9; transform: scale(1); }
+      50%  { opacity: 0.35; transform: scale(1.22); }
+      100% { opacity: 0.9; transform: scale(1); }
+    }
+    .quake-major {
+      animation: quakePulse 2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
 
     .radar-marker { position: relative; display: flex; align-items: center; justify-content: center; }
     .radar-core { width: 100%; height: 100%; border-radius: 50%; position: relative; z-index: 2; }
@@ -490,7 +844,7 @@
       border-radius: 50%;
       border: 1.5px solid currentColor;
       opacity: 0;
-      animation: radarPing 2.2s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+      animation: radarPing 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
       pointer-events: none;
     }
     @keyframes radarPing {
@@ -498,267 +852,301 @@
       100% { transform: scale(2.1); opacity: 0; }
     }
 
-    .leaflet-tooltip {
-      font-family: var(--font-mono) !important;
-      font-size: 0.72rem !important;
-      background: rgba(5, 10, 22, 0.92) !important;
-      color: #f8fafc !important;
-      border: 1px solid rgba(56, 189, 248, 0.4) !important;
-      border-radius: 6px !important;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6) !important;
-      padding: 5px 9px !important;
-    }
-    .leaflet-tooltip-top:before { border-top-color: rgba(56, 189, 248, 0.4) !important; }
-
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.25); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); }
-
-    @media (min-width: 769px) {
-      header { padding: 4px 12px; min-height: 40px; gap: 10px; flex-wrap: nowrap; }
-      .brand { font-size: 0.95rem; white-space: nowrap; gap: 6px; }
-      .brand span { font-size: 0.6rem; padding-left: 6px; opacity: 0.7; }
-      .controls { flex-wrap: nowrap; gap: 6px; }
-      .controls button, .controls select { padding: 4px 9px; font-size: 0.7rem; min-height: 26px; }
-      .sync-bar { font-size: 0.66rem; gap: 8px; white-space: nowrap; }
-      .refresh-btn { padding: 3px 9px; font-size: 0.68rem; min-height: 24px; }
-      .markets-bar { padding: 3px 12px; gap: 10px; min-height: 28px; align-items: center; }
-      .mkt-chip { padding: 2px 8px; font-size: 0.66rem; gap: 5px; }
-      #sidebar { width: 390px; }
-      .sidebar-header { padding: 7px 12px; font-size: 0.7rem; }
-      .controls-panel { padding: 7px 10px; gap: 6px; }
-      .search-input { padding: 6px 10px; font-size: 0.76rem; }
-      .region-pills { gap: 4px; }
-      .region-pill { padding: 3px 8px; font-size: 0.64rem; }
-      #feed { padding: 8px 10px; gap: 8px; }
-      .card { padding: 9px 11px; }
-      .card h3 { font-size: 0.84rem; line-height: 1.3; }
-      .card p { font-size: 0.74rem; line-height: 1.4; }
-    }
-
-    @media (max-width: 768px) {
-      html, body { height: 100vh; height: 100dvh; overflow: hidden; background: #0a0f1c; }
-      header { padding: 6px 8px; gap: 4px; flex-direction: column; align-items: stretch; }
-      .brand { font-size: 0.9rem; line-height: 1.1; }
-      .brand span { font-size: 0.55rem; }
-      .controls { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 5px; }
-      .controls::-webkit-scrollbar { display: none; }
-      .controls button, .controls select { flex-shrink: 0; font-size: 0.65rem; padding: 4px 8px; min-height: 28px; }
-      .sync-bar { font-size: 0.6rem; justify-content: space-between; width: 100%; }
-      .refresh-btn { min-height: 24px; padding: 2px 8px; font-size: 0.6rem; }
-      .markets-bar { padding: 4px 8px; gap: 6px; -webkit-overflow-scrolling: touch; }
-      .mkt-chip { padding: 3px 7px; font-size: 0.6rem; }
-      .main { flex-direction: column; flex: 1; min-height: 0; }
-      #map { width: 100%; height: 36%; min-height: 190px; flex: none; z-index: 1; }
-      .alarm-legend { display: none !important; }
-      .leaflet-top.leaflet-left { top: 6px !important; left: 6px !important; }
-      .leaflet-control-zoom a { width: 26px !important; height: 26px !important; line-height: 26px !important; font-size: 14px !important; }
-      .adsb-control-box { font-size: 9px; padding: 3px 5px; gap: 3px; }
-      #sidebar { width: 100%; height: 64%; flex: 1; min-height: 0; border-left: none; border-top: 1px solid var(--border-subtle); z-index: 2; }
-      .sidebar-header { padding: 6px 10px; font-size: 0.66rem; }
-      .controls-panel { padding: 6px 8px; gap: 5px; }
-      .search-input { font-size: 16px; padding: 6px 9px; }
-      .region-pills { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 5px; }
-      .region-pills::-webkit-scrollbar { display: none; }
-      .region-pill { flex-shrink: 0; padding: 4px 10px; font-size: 0.62rem; min-height: 28px; }
-      #feed { padding: 8px; gap: 8px; -webkit-overflow-scrolling: touch; }
-      .card { padding: 9px 10px; }
-      .leaflet-popup-content-wrapper { max-width: 82vw; }
-    }
-
-    .markets-bar {
-      background: rgba(5, 10, 22, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 6px 16px;
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      white-space: nowrap;
-      z-index: 950;
-      scrollbar-width: none;
-    }
-    .markets-bar::-webkit-scrollbar { display: none; }
-    .mkt-chip {
-      font-family: var(--font-mono);
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 5px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.7rem;
-      flex-shrink: 0;
-    }
-    .mkt-chip:hover { border-color: var(--accent-cyan); }
-    .mkt-name { color: var(--text-primary); font-weight: 700; letter-spacing: 0.04em; }
-    .mkt-ohlc { color: var(--text-muted); font-size: 0.65rem; }
-    .mkt-ohlc span { color: #cbd5e1; }
-    .mkt-chg { font-weight: 700; font-size: 0.66rem; padding: 1px 5px; border-radius: 4px; }
-    .mkt-up { color: #4ade80; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.3); }
-    .mkt-down { color: #f87171; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.3); }
-
     .alarm-marker { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .alarm-core { width: 10px; height: 10px; border-radius: 50%; position: relative; z-index: 2; border: 1.5px solid #fff; }
+    .alarm-core { width: 9px; height: 9px; border-radius: 50%; position: relative; z-index: 2; border: 1.5px solid #fff; }
     .alarm-pulse {
       position: absolute;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      border: 2px solid currentColor;
+      border: 1.8px solid currentColor;
       opacity: 0;
-      animation: alarmRipple 1.6s ease-out infinite;
+      animation: alarmRipple 1.7s ease-out infinite;
     }
-    .alarm-pulse.delay { animation-delay: 0.8s; }
+    .alarm-pulse.delay { animation-delay: 0.85s; }
     @keyframes alarmRipple {
-      0% { transform: scale(0.4); opacity: 0.95; }
-      100% { transform: scale(2.2); opacity: 0; }
+      0% { transform: scale(0.4); opacity: 0.9; }
+      100% { transform: scale(2.15); opacity: 0; }
     }
     .alarm-war       { color: #ef4444; }
     .alarm-civil     { color: #f97316; }
     .alarm-emergency { color: #facc15; }
     .alarm-calamity  { color: #06b6d4; }
 
-    .alert-toggle-btn {
+    /* ================= FLOATING POPUPS & TOAST ================= */
+    #econ-toggle-btn {
+      position: fixed;
+      bottom: 14px;
+      left: 12px;
+      z-index: 2000;
+      background: rgba(10, 15, 24, 0.94);
+      color: var(--text-mid);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      padding: 5px 10px;
       font-family: var(--font-mono);
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 0.72rem;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       cursor: pointer;
+      backdrop-filter: blur(8px);
     }
-    .alert-toggle-btn.off { background: rgba(15, 23, 42, 0.7); border-color: var(--border-subtle); color: var(--text-muted); }
+    #econ-toggle-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    .alarm-legend {
-      position: absolute;
-      bottom: 54px;
-      left: 14px;
-      z-index: 600;
-      background: rgba(5, 10, 22, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: #cbd5e1;
+    #econ-cal-popup {
+      position: fixed;
+      bottom: 48px;
+      left: 12px;
+      width: 310px;
+      height: 320px;
+      z-index: 2001;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    }
+    .econ-cal-header {
+      height: 32px;
       display: flex;
-      flex-direction: column;
-      gap: 5px;
-      pointer-events: none;
-    }
-    .legend-row { display: flex; align-items: center; gap: 7px; }
-    .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
-    .choke-toggle-btn {
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--line);
+      color: var(--cyan);
       font-family: var(--font-mono);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      cursor: pointer;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
     }
-    .choke-toggle-btn.off { background: rgba(15, 23, 42, 0.7); border-color: var(--border-subtle); color: var(--text-muted); }
+    .econ-cal-header button {
+      background: none;
+      border: none;
+      color: var(--text-lo);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .econ-cal-header button:hover { color: var(--red); }
+    .econ-cal-body { width: 100%; height: 288px; overflow: hidden; }
+    .econ-cal-body iframe { width: 100% !important; height: 288px !important; }
+
+    #ops-toast {
+      position: fixed;
+      bottom: 16px;
+      right: 426px;
+      z-index: 2100;
+      background: rgba(10, 15, 24, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--text-hi);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 3px;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #ops-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.2); border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1180px) {
+      .brand-sub, .dual-clock { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        height: auto;
+        padding: 6px 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .brand-group { justify-content: space-between; }
+      .ops-right { display: none; }
+      .layer-controls { width: 100%; padding-bottom: 1px; }
+      .ctrl-btn, .ctrl-select { flex-shrink: 0; height: 28px; font-size: 0.62rem; }
+      .ops-strip { height: 74px; min-height: 74px; padding: 0 4px; }
+      .mkt-cell { padding: 0 10px; }
+      .telemetry-group { display: none; }
+      .main { flex-direction: column; }
+      #map { width: 100%; height: 36%; min-height: 190px; flex: none; z-index: 1; }
+      .map-overlay-legend { display: none !important; }
+      .adsb-control-box { font-size: 0.56rem; padding: 3px 5px; }
+      #sidebar { width: 100%; height: 64%; flex: 1; border-left: none; border-top: 1px solid var(--line); z-index: 2; }
+      .search-input { font-size: 16px; }
+      .region-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .region-pills::-webkit-scrollbar { display: none; }
+      .region-pill { flex-shrink: 0; padding: 4px 9px; }
+      #ops-toast { right: 12px; bottom: 52px; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">KvZsIntel <span>Live Geopolitical & Economic Map</span></div>
-    <div class="controls">
-      <button id="notams-btn" onclick="toggleNotams()">✈ NOTAMS: OFF</button>
-      <button id="cables-btn" onclick="toggleCables()">CABLES: OFF</button>
-      <button id="toggleChokeBtn" class="choke-toggle-btn off" onclick="toggleChokepoints()">⚓ CHOKEPOINTS: OFF</button>
-      <button id="toggleAlarmsBtn" class="alert-toggle-btn" onclick="toggleAlarms()">⚠ ALERTS: ON</button>
-      <select id="categoryFilter">
-        <option value="ALL">All Topics</option>
-        <option value="Geopolitics">Geopolitics</option>
-        <option value="Economics">Economics</option>
-      </select>
-      <select id="confidenceFilter">
-        <option value="ALL">All Confidence</option>
-        <option value="High">High Confidence</option>
-        <option value="Medium">Medium Confidence</option>
-        <option value="Low">Low / Needs Review</option>
-      </select>
-      <button onclick="resetView()">Reset to India</button>
+    <div class="brand-group">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        KVZS<span class="brand-slash">//</span>INTEL
+      </div>
+      <div class="brand-sub">Geopolitical &amp; Economic Ops Terminal</div>
     </div>
-    <div class="sync-bar">
-      <span class="live-dot"></span>
-      <span id="last-synced">Syncing...</span>
-      <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+
+    <div class="layer-controls">
+      <button id="basemap-btn" class="ctrl-btn" onclick="toggleBasemap()" title="Toggle basemap (M)"><span class="ind"></span>MAP: DARK</button>
+      <button id="notams-btn" class="ctrl-btn" onclick="toggleNotams()"><span class="ind"></span>NOTAMS</button>
+      <button id="cables-btn" class="ctrl-btn" onclick="toggleCables()"><span class="ind"></span>CABLES</button>
+      <button id="toggleChokeBtn" class="ctrl-btn" onclick="toggleChokepoints()"><span class="ind"></span>CHOKEPOINTS</button>
+      <button id="toggleAlarmsBtn" class="ctrl-btn on-red" onclick="toggleAlarms()"><span class="ind"></span>ALERTS</button>
+      <select id="categoryFilter" class="ctrl-select" aria-label="Topic filter">
+        <option value="ALL">ALL TOPICS</option>
+        <option value="Geopolitics">GEOPOLITICS</option>
+        <option value="Economics">ECONOMICS</option>
+      </select>
+      <select id="confidenceFilter" class="ctrl-select" aria-label="Confidence filter">
+        <option value="ALL">ALL CONF</option>
+        <option value="High">HIGH CONF</option>
+        <option value="Medium">MED CONF</option>
+        <option value="Low">LOW CONF</option>
+      </select>
+      <button class="ctrl-btn" onclick="resetView()" title="Reset to India view">INDIA</button>
+      <button class="ctrl-btn" onclick="forceRefreshAll()" title="Refresh all feeds (R)">↻ SYNC</button>
+    </div>
+
+    <div class="ops-right">
+      <div class="dual-clock" id="dualClock">
+        <span>IST <b id="clockIst">--:--</b></span>
+        <span class="clock-sep"></span>
+        <span>UTC <b id="clockUtc">--:--</b></span>
+      </div>
+      <div class="sync-status">
+        <span class="live-dot" id="liveDot"></span>
+        <span id="last-synced">INIT</span>
+      </div>
     </div>
   </header>
 
-  <div class="tv-markets-static">
-    <div class="tradingview-widget-container">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-tickers.js" async>
-      {
-        "symbols": [
-          { "proName": "NASDAQ:INDY", "title": "NIFTY 50 (INDY)" },
-          { "proName": "BSE:SENSEX", "title": "SENSEX" },
-          { "proName": "OTCB:IN10Y", "title": "IN 10Y G-SEC" }
-        ],
-        "isTransparent": true,
-        "showSymbolLogo": false,
-        "colorTheme": "dark",
-        "locale": "en"
-      }
-      </script>
+  <!-- NON-MOVING LIVE MARKETS & TELEMETRY STRIP (NO OPEN/CLOSE, REAL-TIME LEVEL + DELTA ONLY) -->
+  <div class="ops-strip" id="opsStrip">
+    <div class="tv-strip-wrap">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-tickers.js" async>
+        {
+          "symbols": [
+            { "proName": "NASDAQ:INDY", "title": "NIFTY 50 (INDY)" },
+            { "proName": "BSE:SENSEX", "title": "SENSEX" },
+            { "proName": "OTCB:IN10Y", "title": "IN 10Y G-SEC" }
+          ],
+          "isTransparent": true,
+          "showSymbolLogo": false,
+          "colorTheme": "dark",
+          "locale": "en"
+        }
+        </script>
+      </div>
+    </div>
+
+    <div class="telemetry-group">
+      <div class="tele-stat"><span class="tele-key">ALERTS</span><span class="tele-val alert" id="statAlerts">0</span></div>
+      <div class="tele-stat"><span class="tele-key">MIL AC</span><span class="tele-val info" id="statMil">0</span></div>
+      <div class="tele-stat"><span class="tele-key">OUTAGES</span><span class="tele-val" id="statOutages">0</span></div>
+      <div class="tele-stat"><span class="tele-key">QUAKES 24H</span><span class="tele-val warn" id="statQuakes">0</span></div>
+      <div class="tele-stat"><span class="tele-key">BRIEFS</span><span class="tele-val" id="statBriefs">0</span></div>
     </div>
   </div>
 
   <div class="main">
     <div id="map"></div>
-    <div class="alarm-legend">
-      <div class="legend-row"><span class="legend-dot" style="background:#ef4444;box-shadow:0 0 6px #ef4444;"></span> WAR / CONFLICT</div>
-      <div class="legend-row"><span class="legend-dot" style="background:#f97316;box-shadow:0 0 6px #f97316;"></span> CIVIL WAR</div>
-      <div class="legend-row"><span class="legend-dot" style="background:#facc15;box-shadow:0 0 6px #facc15;"></span> EMERGENCY</div>
-      <div class="legend-row"><span class="legend-dot" style="background:#06b6d4;box-shadow:0 0 6px #06b6d4;"></span> CALAMITY</div>
+    <div class="map-overlay-legend">
+      <div class="legend-row"><span class="legend-dot" style="background:#ef4444;"></span> WAR / KINETIC</div>
+      <div class="legend-row"><span class="legend-dot" style="background:#f97316;"></span> CIVIL UNREST</div>
+      <div class="legend-row"><span class="legend-dot" style="background:#facc15;"></span> EMERGENCY</div>
+      <div class="legend-row"><span class="legend-dot" style="background:#06b6d4;"></span> CALAMITY</div>
     </div>
 
     <div id="sidebar">
       <div class="sidebar-header">
-        <span id="panelTitle">Latest Global Briefs</span>
-        <span id="articleCount">Loading...</span>
-      </div>
-      <div class="controls-panel">
-        <input
-          type="text"
-          id="search-input"
-          class="search-input"
-          placeholder="Search India, RBI, China, tariff..."
-          oninput="render()"
-        />
-        <div class="region-pills">
-          <button class="region-pill active" data-region="ALL" onclick="selectRegion('ALL', this)">All</button>
-          <button class="region-pill" data-region="INDIA" onclick="selectRegion('INDIA', this)">India</button>
-          <button class="region-pill" data-region="INDO-PACIFIC" onclick="selectRegion('INDO-PACIFIC', this)">Indo-Pacific</button>
-          <button class="region-pill" data-region="MIDDLE EAST" onclick="selectRegion('MIDDLE EAST', this)">Middle East</button>
-          <button class="region-pill" data-region="EUROPE" onclick="selectRegion('EUROPE', this)">Europe</button>
-          <button class="region-pill" data-region="GLOBAL SOUTH" onclick="selectRegion('GLOBAL SOUTH', this)">Global South</button>
-          <button class="region-pill" data-region="AMERICAS" onclick="selectRegion('AMERICAS', this)">US / Americas</button>
+        <div class="panel-title-wrap">
+          <span id="panelTitle">GLOBAL SITREP</span>
+          <button id="clearCountryBtn" class="country-clear-btn" style="display:none;" onclick="clearCountryFilter()">×</button>
+        </div>
+        <div class="sidebar-header-right">
+          <span id="articleCount">0</span>
+          <button class="mini-action-btn" onclick="copyBriefsSitrep()" title="Copy filtered briefs to clipboard">COPY</button>
         </div>
       </div>
-      <div id="feed"><div class="loading">Fetching live intelligence from Sheet...</div></div>
+
+      <div class="controls-panel">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="Filter: India, RBI, China, tariff..."
+              oninput="render()"
+            />
+            <span class="kbd-hint">/</span>
+          </div>
+          <div class="time-chips" role="group" aria-label="Time window">
+            <button class="time-chip active" data-hours="0" onclick="selectTimeWindow(0, this)">ALL</button>
+            <button class="time-chip" data-hours="2" onclick="selectTimeWindow(2, this)">2H</button>
+            <button class="time-chip" data-hours="24" onclick="selectTimeWindow(24, this)">24H</button>
+          </div>
+        </div>
+        <div class="region-pills" id="regionPills">
+          <button class="region-pill active" data-region="ALL" onclick="selectRegion('ALL', this)">ALL <span class="pill-n" id="cnt-ALL">0</span></button>
+          <button class="region-pill" data-region="INDIA" onclick="selectRegion('INDIA', this)">INDIA <span class="pill-n" id="cnt-INDIA">0</span></button>
+          <button class="region-pill" data-region="INDO-PACIFIC" onclick="selectRegion('INDO-PACIFIC', this)">INDO-PAC <span class="pill-n" id="cnt-INDO-PACIFIC">0</span></button>
+          <button class="region-pill" data-region="MIDDLE EAST" onclick="selectRegion('MIDDLE EAST', this)">ME/GULF <span class="pill-n" id="cnt-MIDDLE EAST">0</span></button>
+          <button class="region-pill" data-region="EUROPE" onclick="selectRegion('EUROPE', this)">EUROPE <span class="pill-n" id="cnt-EUROPE">0</span></button>
+          <button class="region-pill" data-region="GLOBAL SOUTH" onclick="selectRegion('GLOBAL SOUTH', this)">G-SOUTH <span class="pill-n" id="cnt-GLOBAL SOUTH">0</span></button>
+          <button class="region-pill" data-region="AMERICAS" onclick="selectRegion('AMERICAS', this)">AMERICAS <span class="pill-n" id="cnt-AMERICAS">0</span></button>
+        </div>
+      </div>
+
+      <div id="feed">
+        <div class="skel-card"><div class="skel-line" style="width:48%;"></div><div class="skel-line" style="width:92%;height:12px;"></div><div class="skel-line" style="width:74%;"></div></div>
+        <div class="skel-card"><div class="skel-line" style="width:36%;"></div><div class="skel-line" style="width:88%;height:12px;"></div><div class="skel-line" style="width:65%;"></div></div>
+        <div class="skel-card"><div class="skel-line" style="width:52%;"></div><div class="skel-line" style="width:80%;height:12px;"></div><div class="skel-line" style="width:70%;"></div></div>
+      </div>
     </div>
   </div>
 
-  <script>
-    function toggleEconCal() {
-      const popup = document.getElementById('econ-cal-popup');
-      if (!popup) return;
-      popup.style.display = (popup.style.display === 'none' || popup.style.display === '') ? 'block' : 'none';
-    }
+  <!-- Floating Economic Calendar (Lazy-loaded on first click) -->
+  <button id="econ-toggle-btn" onclick="toggleEconCal()" title="Macro Economic Calendar (E)">MACRO CAL</button>
+  <div id="econ-cal-popup" style="display:none;">
+    <div class="econ-cal-header">
+      <span>MACRO CALENDAR</span>
+      <button onclick="toggleEconCal()" aria-label="Close">✕</button>
+    </div>
+    <div class="econ-cal-body" id="econCalBody"></div>
+  </div>
 
+  <div id="ops-toast"></div>
+
+  <script>
+    // ================= CONFIG & STATE =================
     const API_URL = "https://script.google.com/macros/s/AKfycby41mOJmyz8HpTcNm45u4I6ua4qhTYldnxZnC6Z0v6BfFrZRX9ceesU9kgFZnNzaISSjA/exec";
+
+    const CACHE_KEYS = {
+      articles: "kvzs_cache_articles_v2",
+      markets:  "kvzs_cache_markets_v2",
+      alerts:   "kvzs_cache_alerts_v2",
+      mil:      "kvzs_cache_mil_v2",
+      outages:  "kvzs_cache_outages_v2",
+      quakes:   "kvzs_cache_quakes_v2"
+    };
 
     const COUNTRY_COORDS = {
       "India": [20.59, 78.96], "China": [35.86, 104.19], "Pakistan": [30.37, 69.34],
@@ -788,6 +1176,8 @@
       "Hong Kong": [22.31, 114.16], "Kosovo": [42.60, 20.90], "Somalia": [5.15, 46.19]
     };
 
+    const REGION_KEYS = ["ALL", "INDIA", "INDO-PACIFIC", "MIDDLE EAST", "EUROPE", "GLOBAL SOUTH", "AMERICAS"];
+
     const REGION_VIEWS = {
       "ALL":          { center: [22, 78],   zoom: 3, keywords: [] },
       "INDIA":        { center: [22.5, 79], zoom: 5, keywords: ["india", "indian", "delhi", "mumbai", "modi", "rbi", "sebi", "rupee", "nifty", "sensex", "bharat"] },
@@ -798,144 +1188,8 @@
       "GLOBAL SOUTH": { center: [5, 25],    zoom: 2, keywords: ["global south", "brics", "africa", "african", "nigeria", "south africa", "kenya", "ethiopia", "sudan", "egypt", "libya", "morocco", "algeria", "somalia", "sahel", "congo", "african union", "latin america", "brazil", "argentina", "mexico", "venezuela", "colombia", "chile", "peru", "bangladesh", "sri lanka", "nepal", "bhutan", "maldives", "myanmar", "indonesia", "vietnam", "philippines", "thailand", "malaysia", "asean", "developing nations", "cobalt", "coltan", "rare earth"] }
     };
 
-    const INDIA_KEYWORDS = ["india", "indian", "delhi", "mumbai", "modi", "rbi", "sebi", "rupee", "nifty", "sensex", "bharat"];
+    const INDIA_KEYWORDS = REGION_VIEWS.INDIA.keywords;
 
-    let allArticles = [];
-    let selectedCountry = null;
-    let activeRegion = "ALL";
-
-    const worldBounds = L.latLngBounds(L.latLng(-85, -180), L.latLng(85, 180));
-
-    const map = L.map('map', {
-      center: [22, 78],
-      zoom: 3,
-      minZoom: 2,
-      maxZoom: 18,
-      maxBounds: worldBounds,
-      maxBoundsViscosity: 1.0,
-      worldCopyJump: false
-    });
-
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; Esri',
-      maxZoom: 18,
-      noWrap: true,
-      bounds: worldBounds
-    }).addTo(map);
-
-    // === LIVE LAYER: Military & Gov ADS-B Aircraft ===
-    const milLayer = L.layerGroup().addTo(map);
-    let milVisible = true;
-    let milRegion = 'ALL';
-    let cachedMilAircraft = [];
-
-    const MIL_REGIONS = {
-      ALL: null,
-      RED_SEA: [10, 32, 31, 52],
-      INDIAN_OCEAN: [-15, 50, 26, 98],
-      SOUTH_CHINA_SEA: [0, 102, 26, 126],
-      EUROPE: [34, -12, 70, 42]
-    };
-
-    function renderMilAircraft() {
-      milLayer.clearLayers();
-      if (!milVisible) return;
-
-      const box = MIL_REGIONS[milRegion];
-      let shown = 0;
-
-      cachedMilAircraft.forEach(ac => {
-        if (typeof ac.lat !== 'number' || typeof ac.lon !== 'number') return;
-        if (box) {
-          const [minLat, minLon, maxLat, maxLon] = box;
-          if (ac.lat < minLat || ac.lat > maxLat || ac.lon < minLon || ac.lon > maxLon) return;
-        }
-        shown++;
-        const heading = ac.track || 0;
-        const isEmergency = ['7500', '7600', '7700'].includes(String(ac.squawk));
-        const callsign = (ac.flight || ac.r || ac.hex || 'UNKNOWN').trim();
-        const alt = ac.alt_baro === 'ground' ? 'GND' : (ac.alt_baro ? `${Number(ac.alt_baro).toLocaleString()} ft` : 'N/A');
-        const speed = ac.gs ? `${Math.round(ac.gs)} kt` : 'N/A';
-
-        const icon = L.divIcon({
-          className: '',
-          html: `<div class="mil-plane-icon ${isEmergency ? 'emergency' : ''}" style="transform: rotate(${heading}deg);">▲</div>`,
-          iconSize: [18, 18],
-          iconAnchor: [9, 9]
-        });
-
-        L.marker([ac.lat, ac.lon], { icon })
-          .bindPopup(`
-            <div style="font-family:monospace;font-size:12px;line-height:1.45;">
-              <b style="color:${isEmergency ? '#ff4d4d' : '#38bdf8'};">${callsign}</b> ${ac.t ? `(${ac.t})` : ''}<br>
-              ${ac.desc ? `${ac.desc}<br>` : ''}
-              Hex: ${ac.hex || 'N/A'} | Reg: ${ac.r || 'N/A'}<br>
-              Alt: ${alt} | Spd: ${speed} | Hdg: ${Math.round(heading)}°<br>
-              Squawk: ${ac.squawk || 'N/A'}
-            </div>
-          `)
-          .addTo(milLayer);
-      });
-
-      const countEl = document.getElementById('milCount');
-      if (countEl) countEl.textContent = shown;
-    }
-
-    async function loadMilAircraft() {
-      try {
-        const res = await fetch(`${API_URL}?mode=mil`, { redirect: "follow" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        cachedMilAircraft = Array.isArray(data.ac) ? data.ac : [];
-        renderMilAircraft();
-      } catch (err) {
-        console.error('adsb.lol load failed:', err);
-      }
-    }
-
-    const adsbControl = L.control({ position: 'topright' });
-    adsbControl.onAdd = function () {
-      const div = L.DomUtil.create('div', 'adsb-control-box');
-      div.innerHTML = `
-        <button id="milToggleBtn">MIL ON</button>
-        <select id="milRegionSelect">
-          <option value="ALL">Global MIL</option>
-          <option value="RED_SEA">Red Sea</option>
-          <option value="INDIAN_OCEAN">Indian Ocean</option>
-          <option value="SOUTH_CHINA_SEA">South China Sea</option>
-          <option value="EUROPE">Europe</option>
-        </select>
-        <span><b id="milCount">0</b> ac</span>
-      `;
-      L.DomEvent.disableClickPropagation(div);
-      return div;
-    };
-    adsbControl.addTo(map);
-
-    document.getElementById('milToggleBtn').addEventListener('click', (e) => {
-      milVisible = !milVisible;
-      e.target.textContent = milVisible ? 'MIL ON' : 'MIL OFF';
-      renderMilAircraft();
-    });
-
-    document.getElementById('milRegionSelect').addEventListener('change', (e) => {
-      milRegion = e.target.value;
-      const views = {
-        ALL: [[20, 40], 2],
-        RED_SEA: [[20, 42], 5],
-        INDIAN_OCEAN: [[10, 74], 4],
-        SOUTH_CHINA_SEA: [[14, 114], 5],
-        EUROPE: [[50, 12], 4]
-      };
-      if (views[milRegion]) map.setView(views[milRegion][0], views[milRegion][1]);
-      renderMilAircraft();
-    });
-
-    loadMilAircraft();
-    setInterval(loadMilAircraft, 3 * 60 * 1000);
-
-    // === LIVE LAYER: Cloudflare Radar Internet Outages ===
-    const outageLayer = L.layerGroup().addTo(map);
     const OUTAGE_COORDS = {
       IN: [20.6, 78.9], PK: [30.4, 69.3], BD: [23.7, 90.4], LK: [7.9, 80.8],
       NP: [28.4, 84.1], BT: [27.5, 90.4], MV: [3.2, 73.2], AF: [33.9, 67.7],
@@ -953,374 +1207,14 @@
       CA: [56.1, -106.3], MX: [23.6, -102.6], BR: [-14.2, -51.9], VE: [6.4, -66.6]
     };
 
-    async function loadInternetOutages() {
-      try {
-        const res = await fetch(`${API_URL}?mode=outages`, { redirect: "follow" });
-        const data = await res.json();
-        outageLayer.clearLayers();
+    const MIL_REGIONS = {
+      ALL: null,
+      RED_SEA: [10, 32, 31, 52],
+      INDIAN_OCEAN: [-15, 50, 26, 98],
+      SOUTH_CHINA_SEA: [0, 102, 26, 126],
+      EUROPE: [34, -12, 70, 42]
+    };
 
-        (data.outages || []).forEach(o => {
-          const code = (o.locations && o.locations[0]) ? o.locations[0].toUpperCase() : null;
-          const coords = code ? OUTAGE_COORDS[code] : null;
-          if (!coords) return;
-
-          const isActive = !o.endDate;
-          const color = isActive ? '#a855f7' : '#64748b';
-
-          L.circleMarker(coords, {
-            radius: o.type === 'NATIONWIDE' ? 11 : 7,
-            color,
-            fillColor: color,
-            fillOpacity: isActive ? 0.55 : 0.25,
-            weight: isActive ? 2 : 1
-          })
-          .bindPopup(`
-            <div style="font-family:monospace;font-size:12px;line-height:1.45;">
-              <b style="color:${color};">${isActive ? 'ACTIVE' : 'RESOLVED'} OUTAGE (${code})</b><br>
-              <b>Type:</b> ${o.type} | <b>Cause:</b> ${o.cause}<br>
-              ${o.scope ? `<b>Scope:</b> ${o.scope}<br>` : ''}
-              ${o.description}<br>
-              <b>Start:</b> ${new Date(o.startDate).toUTCString()}<br>
-              ${o.linkedUrl ? `<a href="${o.linkedUrl}" target="_blank" style="color:#38bdf8;">Cloudflare Radar ↗</a>` : ''}
-            </div>
-          `)
-          .addTo(outageLayer);
-        });
-      } catch (err) {
-        console.error('Outages load failed:', err);
-      }
-    }
-
-    loadInternetOutages();
-    setInterval(loadInternetOutages, 10 * 60 * 1000);
-
-    // === LIVE LAYER: USGS M4.5+ Earthquakes (Past 24H) ===
-    const quakeLayer = L.layerGroup().addTo(map);
-
-    async function loadEarthquakes() {
-      try {
-        const res = await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson');
-        const data = await res.json();
-        quakeLayer.clearLayers();
-
-        data.features.forEach(eq => {
-          const [lon, lat, depth] = eq.geometry.coordinates;
-          const { mag, place, time, url } = eq.properties;
-          const isMajor = mag >= 6.0;
-
-          L.circleMarker([lat, lon], {
-            radius: Math.max(5, mag * 2.2),
-            color: isMajor ? '#ff2a2a' : '#ff9800',
-            fillColor: isMajor ? '#ff2a2a' : '#ff9800',
-            fillOpacity: isMajor ? 0.5 : 0.35,
-            weight: isMajor ? 2 : 1.2,
-            className: isMajor ? 'quake-major' : ''
-          })
-          .bindPopup(`
-            <div style="font-family:monospace;font-size:12px;line-height:1.45;">
-              <b style="color:${isMajor ? '#ff4d4d' : '#ff9800'};">M${mag.toFixed(1)} EARTHQUAKE</b><br>
-              ${place}<br>
-              Depth: ${depth.toFixed(1)} km<br>
-              Time: ${new Date(time).toUTCString()}<br>
-              <a href="${url}" target="_blank" style="color:#38bdf8;">USGS Event Details ↗</a>
-            </div>
-          `)
-          .addTo(quakeLayer);
-        });
-      } catch (err) {
-        console.error('USGS load failed:', err);
-      }
-    }
-
-    loadEarthquakes();
-    setInterval(loadEarthquakes, 5 * 60 * 1000);
-
-    const markerLayer = L.layerGroup().addTo(map);
-
-    function isIndiaArticle(a) {
-      const text = ((a.headline || "") + " " + (a.summary || "") + " " + ((a.countries || []).join(" "))).toLowerCase();
-      return INDIA_KEYWORDS.some(k => text.includes(k));
-    }
-
-    function timeAgo(dateStr) {
-      const ts = new Date(dateStr).getTime();
-      if (isNaN(ts)) return "";
-      const mins = Math.floor((Date.now() - ts) / 60000);
-      if (mins < 1) return "Just now";
-      if (mins < 60) return `${mins}m ago`;
-      const hrs = Math.floor(mins / 60);
-      if (hrs < 24) return `${hrs}h ago`;
-      return `${Math.floor(hrs / 24)}d ago`;
-    }
-
-    function markSynced() {
-      const el = document.getElementById("last-synced");
-      if (el) el.textContent = "Last synced: " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function selectRegion(region, btn) {
-      activeRegion = region;
-      selectedCountry = null;
-      document.querySelectorAll(".region-pill").forEach(p => p.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const view = REGION_VIEWS[region];
-      if (view) map.flyTo(view.center, view.zoom, { duration: 1.0 });
-      render();
-    }
-
-    function resetView() {
-      selectedCountry = null;
-      activeRegion = "ALL";
-      document.getElementById("search-input").value = "";
-      document.querySelectorAll(".region-pill").forEach(p => p.classList.remove("active"));
-      const allBtn = document.querySelector('.region-pill[data-region="ALL"]');
-      if (allBtn) allBtn.classList.add("active");
-      map.flyTo([22, 78], 3, { duration: 0.8 });
-      render();
-    }
-
-    function matchesSearchAndRegion(a) {
-      const query = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
-      const text = (
-        (a.headline || "") + " " +
-        (a.summary || "") + " " +
-        ((a.countries || []).join(" ")) + " " +
-        (a.source || "")
-      ).toLowerCase();
-
-      if (query && !text.includes(query)) return false;
-
-      if (activeRegion !== "ALL") {
-        const kws = REGION_VIEWS[activeRegion]?.keywords || [];
-        if (!kws.some(k => text.includes(k))) return false;
-      }
-      return true;
-    }
-
-    async function loadData() {
-      try {
-        const res = await fetch(API_URL, { redirect: "follow" });
-        const data = await res.json();
-
-        allArticles = Array.isArray(data) ? data : (data.articles || []);
-
-        if (data.markets && data.markets.length > 0) {
-          renderMarkets(data.markets);
-        }
-        if (data.alerts && data.alerts.length > 0) {
-          renderAlarms(data.alerts);
-        }
-
-        allArticles.sort((a, b) => {
-          const aIn = isIndiaArticle(a) ? 1 : 0;
-          const bIn = isIndiaArticle(b) ? 1 : 0;
-          if (bIn !== aIn) return bIn - aIn;
-          return new Date(b.publishedAt || b.importedAt) - new Date(a.publishedAt || a.importedAt);
-        });
-
-        render();
-        markSynced();
-      } catch (err) {
-        document.getElementById("feed").innerHTML =
-          '<div class="loading">Could not load feed. Make sure your Web App URL is deployed as "Anyone".</div>';
-        document.getElementById("articleCount").textContent = "Error";
-      }
-    }
-
-    function render() {
-      const cat = document.getElementById("categoryFilter").value;
-      const conf = document.getElementById("confidenceFilter").value;
-
-      const filtered = allArticles.filter(a => {
-        if (!matchesSearchAndRegion(a)) return false;
-        if (cat !== "ALL" && a.category !== cat) return false;
-        if (conf !== "ALL" && a.confidence !== conf) return false;
-        return true;
-      });
-
-      const countryCounts = {};
-      filtered.forEach(a => {
-        (a.countries || []).forEach(c => {
-          if (c !== "Not identified" && COUNTRY_COORDS[c]) {
-            countryCounts[c] = (countryCounts[c] || 0) + 1;
-          }
-        });
-      });
-
-      markerLayer.clearLayers();
-      Object.entries(countryCounts).forEach(([country, count]) => {
-        const isIndia = country === "India";
-        const isSelected = selectedCountry === country;
-        const size = Math.min(10 + count * 2.5, 24);
-        const color = isSelected ? "#f59e0b" : (isIndia ? "#38bdf8" : "#ef4444");
-
-        const icon = L.divIcon({
-          className: "",
-          iconSize: [size, size],
-          iconAnchor: [size / 2, size / 2],
-          html: `
-            <div class="radar-marker" style="width:${size}px;height:${size}px;color:${color};">
-              <div class="radar-ring"></div>
-              <div class="radar-core" style="background:${color};box-shadow:0 0 12px ${color};"></div>
-            </div>`
-        });
-
-        const marker = L.marker(COUNTRY_COORDS[country], { icon }).addTo(markerLayer);
-        marker.bindTooltip(`<b>${country}</b>: ${count} alert(s)`, { direction: "top" });
-        marker.on("click", () => {
-          selectedCountry = country;
-          render();
-        });
-      });
-
-      const displayed = selectedCountry
-        ? filtered.filter(a => (a.countries || []).includes(selectedCountry))
-        : filtered;
-
-      document.getElementById("panelTitle").textContent = selectedCountry
-        ? `${selectedCountry} — Intelligence Briefs`
-        : "Latest Global Briefs";
-      document.getElementById("articleCount").textContent = `${displayed.length} stories`;
-
-      const feedEl = document.getElementById("feed");
-      if (displayed.length === 0) {
-        feedEl.innerHTML = '<div class="loading">No matching articles found.</div>';
-        return;
-      }
-
-      feedEl.innerHTML = displayed.map(a => {
-        const isInd = isIndiaArticle(a);
-        const catClass =
-          a.category === "Economics" ? "badge-eco" :
-          a.category === "Domestic" ? "badge-dom" :
-          a.category === "Entertainment" ? "badge-ent" :
-          "badge-geo";
-        const confClass = a.confidence === "High" ? "badge-high" : (a.confidence === "Medium" ? "badge-med" : "badge-low");
-        const relTime = timeAgo(a.publishedAt || a.importedAt);
-        return `
-          <div class="card">
-            <div class="card-meta">
-              <span class="badge ${isInd ? "badge-india" : "badge-global"}">${isInd ? "INDIA" : "GLOBAL"}</span>
-              <span class="badge ${catClass}">${a.category}</span>
-              <span class="badge ${confClass}">${a.confidence}</span>
-              <span class="badge badge-tier">${a.tier}</span>
-              <span class="time-ago">${relTime}</span>
-            </div>
-            <h3><a href="${a.url}" target="_blank" rel="noopener">${a.headline}</a></h3>
-            <p>${a.summary}</p>
-            <div class="card-footer">
-              <span>${a.source}</span>
-              <span>${(a.countries || []).join(", ")}</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("categoryFilter").addEventListener("change", render);
-    document.getElementById("confidenceFilter").addEventListener("change", render);
-
-    loadData();
-    setInterval(loadData, 600000);
-
-    // Baseline snapshot — overridden automatically if API returns live Markets tab data
-    const DEFAULT_MARKETS = [
-      { name: "NIFTY 50",  open: 25709.60, close: 25728.55, prevClose: 25660.25 },
-      { name: "SENSEX",    open: 83694.27, close: 83654.40, prevClose: 83586.55 },
-      { name: "DOW JONES", open: 49158.93, close: 49574.63, prevClose: 48973.79 },
-      { name: "NYSE",      open: 23050.10, close: 23232.57, prevClose: 23028.57 },
-      { name: "S&P 500",   open: 7217.60,  close: 7325.24,  prevClose: 7217.60 },
-      { name: "NASDAQ",    open: 24420.18, close: 24888.18, prevClose: 24420.18 }
-    ];
-
-    function renderMarkets(list) {
-      const bar = document.getElementById("marketsBar");
-      if (!bar) return;
-
-      bar.innerHTML = list.map(m => {
-        const diff = m.close - m.prevClose;
-        const pct = m.prevClose ? (diff / m.prevClose) * 100 : 0;
-        const isUp = diff >= 0;
-        const sign = isUp ? "+" : "";
-        return `
-          <div class="mkt-chip">
-            <span class="mkt-name">${m.name}</span>
-            <span class="mkt-ohlc">O: <span>${m.open.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></span>
-            <span class="mkt-ohlc">C: <span>${m.close.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></span>
-            <span class="mkt-chg ${isUp ? "mkt-up" : "mkt-down"}">${sign}${pct.toFixed(2)}%</span>
-          </div>`;
-      }).join("");
-    }
-
-    renderMarkets(DEFAULT_MARKETS);
-
-    const alarmLayer = L.layerGroup().addTo(map);
-    let alarmsVisible = true;
-    let currentAlerts = [];
-
-    function renderAlarms(list = currentAlerts) {
-      currentAlerts = list;
-      alarmLayer.clearLayers();
-      if (!alarmsVisible) return;
-
-      const colorMap = { war: "#ef4444", civil: "#f97316", emergency: "#facc15", calamity: "#06b6d4" };
-
-      currentAlerts.forEach(z => {
-        const coords = z.coords || (z.country && COUNTRY_COORDS[z.country]);
-        if (!coords) return;
-
-        const hex = colorMap[z.type] || "#ef4444";
-        const icon = L.divIcon({
-          className: "",
-          iconSize: [20, 20],
-          iconAnchor: [10, 10],
-          html: `
-            <div class="alarm-marker alarm-${z.type}">
-              <div class="alarm-pulse"></div>
-              <div class="alarm-pulse delay"></div>
-              <div class="alarm-core" style="background:${hex};box-shadow:0 0 12px ${hex};"></div>
-            </div>`
-        });
-
-        const marker = L.marker(coords, { icon })
-          .bindTooltip(`<strong>[${z.label}] ${z.name}</strong><br>${z.detail}`, { direction: "top", offset: [0, -10] })
-          .addTo(alarmLayer);
-
-        if (z.url) {
-          marker.bindPopup(`
-            <div style="font-family:monospace;font-size:12px;line-height:1.45;max-width:240px;">
-              <b style="color:${hex};">[${z.label}] ${z.name}</b><br>
-              <span>${z.detail}</span><br>
-              <a href="${z.url}" target="_blank" style="color:#38bdf8;">Read latest report ↗</a>
-            </div>
-          `);
-        }
-      });
-    }
-
-    async function loadLiveConflicts() {
-      try {
-        const res = await fetch(`${API_URL}?mode=conflicts`);
-        const data = await res.json();
-        renderAlarms(data.alerts || []);
-      } catch (err) {
-        console.error("Live GDELT conflict fetch failed:", err);
-      }
-    }
-
-    loadLiveConflicts();
-
-    function toggleAlarms() {
-      alarmsVisible = !alarmsVisible;
-      const btn = document.getElementById("toggleAlarmsBtn");
-      btn.textContent = alarmsVisible ? "⚠ ALERTS: ON" : "⚠ ALERTS: OFF";
-      btn.classList.toggle("off", !alarmsVisible);
-      renderAlarms();
-    }
-
-    renderAlarms();
-
-    // Strategic Maritime Chokepoints & IMEC Corridor Layer
     const CHOKEPOINTS = [
       { name: "Strait of Hormuz",  coords: [26.56, 56.25],  radius: 180000, detail: "~20M bbl/day oil & LNG | Sole exit from Persian Gulf" },
       { name: "Bab el-Mandeb",     coords: [12.58, 43.33],  radius: 150000, detail: "Red Sea–Gulf of Aden gateway | Suez feeder" },
@@ -1337,9 +1231,489 @@
       [37.94, 23.65]
     ];
 
-    const chokeLayer = L.layerGroup();
+    let allArticles = [];
+    let currentDisplayed = [];
+    let selectedCountry = null;
+    let activeRegion = "ALL";
+    let activeTimeHours = 0;
+    let cachedMilAircraft = [];
+    let currentAlerts = [];
+    let alarmsVisible = true;
+    let milVisible = true;
+    let milRegion = "ALL";
     let chokeVisible = false;
+    let cablesLoaded = false;
+    let cablesVisible = false;
+    let notamsLoaded = false;
+    let notamsVisible = false;
+    let econCalLoaded = false;
+    let isSatMode = false;
+    let lastSyncTs = null;
 
+    // ================= UTILITIES =================
+    function readCache(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
+    function writeCache(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));
+      } catch {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("ops-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2100);
+    }
+
+    function setStat(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function setSyncState(mode, text) {
+      const dot = document.getElementById("liveDot");
+      const label = document.getElementById("last-synced");
+      if (dot) {
+        dot.classList.remove("syncing", "error");
+        if (mode === "syncing") dot.classList.add("syncing");
+        if (mode === "error") dot.classList.add("error");
+      }
+      if (label && text) label.textContent = text;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      const ist = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false });
+      const utc = now.toLocaleTimeString("en-GB", { timeZone: "UTC", hour: "2-digit", minute: "2-digit", hour12: false });
+      const istEl = document.getElementById("clockIst");
+      const utcEl = document.getElementById("clockUtc");
+      if (istEl) istEl.textContent = ist;
+      if (utcEl) utcEl.textContent = utc;
+
+      if (lastSyncTs) {
+        const mins = Math.floor((Date.now() - lastSyncTs) / 60000);
+        const label = document.getElementById("last-synced");
+        if (label && !document.getElementById("liveDot")?.classList.contains("syncing")) {
+          label.textContent = mins < 1 ? "LIVE" : `SYNC ${mins}m AGO`;
+        }
+      }
+    }
+    updateClocks();
+    setInterval(updateClocks, 15000);
+
+    // ================= MAP INIT (DARK VECTOR DEFAULT, ZERO FILTER LAG) =================
+    const worldBounds = L.latLngBounds(L.latLng(-85, -180), L.latLng(85, 180));
+
+    const map = L.map("map", {
+      center: [22, 78],
+      zoom: 3,
+      minZoom: 2,
+      maxZoom: 18,
+      maxBounds: worldBounds,
+      maxBoundsViscosity: 1.0,
+      worldCopyJump: false
+    });
+
+    const darkBase = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Tiles &copy; Esri",
+      maxZoom: 16,
+      noWrap: true,
+      bounds: worldBounds
+    });
+    const darkLabels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 16,
+      noWrap: true,
+      bounds: worldBounds
+    });
+    const darkLayer = L.layerGroup([darkBase, darkLabels]).addTo(map);
+
+    const satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Tiles &copy; Esri",
+      maxZoom: 18,
+      noWrap: true,
+      bounds: worldBounds
+    });
+
+    function toggleBasemap() {
+      isSatMode = !isSatMode;
+      const btn = document.getElementById("basemap-btn");
+      const mapEl = document.getElementById("map");
+      if (isSatMode) {
+        map.removeLayer(darkLayer);
+        satLayer.addTo(map);
+        mapEl.classList.add("sat-mode");
+        btn.innerHTML = '<span class="ind"></span>MAP: SAT';
+        btn.classList.add("on");
+      } else {
+        map.removeLayer(satLayer);
+        darkLayer.addTo(map);
+        mapEl.classList.remove("sat-mode");
+        btn.innerHTML = '<span class="ind"></span>MAP: DARK';
+        btn.classList.remove("on");
+      }
+    }
+
+    const milLayer = L.layerGroup().addTo(map);
+    const outageLayer = L.layerGroup().addTo(map);
+    const quakeLayer = L.layerGroup().addTo(map);
+    const markerLayer = L.layerGroup().addTo(map);
+    const alarmLayer = L.layerGroup().addTo(map);
+    const chokeLayer = L.layerGroup();
+    const cablesLayer = L.layerGroup();
+    const notamsLayer = L.layerGroup();
+
+    // ================= ADS-B MILITARY LAYER =================
+    function renderMilAircraft() {
+      milLayer.clearLayers();
+      if (!milVisible) {
+        setStat("statMil", "OFF");
+        const countEl = document.getElementById("milCount");
+        if (countEl) countEl.textContent = "0";
+        return;
+      }
+
+      const box = MIL_REGIONS[milRegion];
+      let shown = 0;
+
+      cachedMilAircraft.forEach(ac => {
+        if (typeof ac.lat !== "number" || typeof ac.lon !== "number") return;
+        if (box) {
+          const [minLat, minLon, maxLat, maxLon] = box;
+          if (ac.lat < minLat || ac.lat > maxLat || ac.lon < minLon || ac.lon > maxLon) return;
+        }
+        shown++;
+        const heading = ac.track || 0;
+        const isEmergency = ["7500", "7600", "7700"].includes(String(ac.squawk));
+        const callsign = escapeHtml((ac.flight || ac.r || ac.hex || "UNKNOWN").trim());
+        const alt = ac.alt_baro === "ground" ? "GND" : (ac.alt_baro ? `${Number(ac.alt_baro).toLocaleString()} ft` : "N/A");
+        const speed = ac.gs ? `${Math.round(ac.gs)} kt` : "N/A";
+
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="mil-plane-icon ${isEmergency ? "emergency" : ""}" style="transform: rotate(${heading}deg);">▲</div>`,
+          iconSize: [16, 16],
+          iconAnchor: [8, 8]
+        });
+
+        L.marker([ac.lat, ac.lon], { icon })
+          .bindPopup(`
+            <div style="font-family:monospace;font-size:11px;line-height:1.45;">
+              <b style="color:${isEmergency ? "#ff4d4d" : "#38bdf8"};">${callsign}</b> ${ac.t ? `(${escapeHtml(ac.t)})` : ""}<br>
+              ${ac.desc ? `${escapeHtml(ac.desc)}<br>` : ""}
+              HEX: ${escapeHtml(ac.hex || "N/A")} | REG: ${escapeHtml(ac.r || "N/A")}<br>
+              ALT: ${alt} | SPD: ${speed} | HDG: ${Math.round(heading)}°<br>
+              SQK: ${escapeHtml(ac.squawk || "N/A")}
+            </div>
+          `)
+          .addTo(milLayer);
+      });
+
+      const countEl = document.getElementById("milCount");
+      if (countEl) countEl.textContent = shown;
+      setStat("statMil", shown);
+    }
+
+    async function loadMilAircraft() {
+      try {
+        const res = await fetch(`${API_URL}?mode=mil`, { redirect: "follow" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        cachedMilAircraft = Array.isArray(data.ac) ? data.ac : [];
+        writeCache(CACHE_KEYS.mil, cachedMilAircraft);
+        renderMilAircraft();
+      } catch (err) {
+        console.error("adsb.lol load failed:", err);
+      }
+    }
+
+    const adsbControl = L.control({ position: "topright" });
+    adsbControl.onAdd = function () {
+      const div = L.DomUtil.create("div", "adsb-control-box");
+      div.innerHTML = `
+        <button id="milToggleBtn">MIL ON</button>
+        <select id="milRegionSelect">
+          <option value="ALL">GLOBAL MIL</option>
+          <option value="RED_SEA">RED SEA</option>
+          <option value="INDIAN_OCEAN">INDIAN OCEAN</option>
+          <option value="SOUTH_CHINA_SEA">S. CHINA SEA</option>
+          <option value="EUROPE">EUROPE</option>
+        </select>
+        <span><b id="milCount">0</b> AC</span>
+      `;
+      L.DomEvent.disableClickPropagation(div);
+      return div;
+    };
+    adsbControl.addTo(map);
+
+    document.getElementById("milToggleBtn").addEventListener("click", (e) => {
+      milVisible = !milVisible;
+      e.target.textContent = milVisible ? "MIL ON" : "MIL OFF";
+      renderMilAircraft();
+    });
+
+    document.getElementById("milRegionSelect").addEventListener("change", (e) => {
+      milRegion = e.target.value;
+      const views = {
+        ALL: [[20, 40], 2],
+        RED_SEA: [[20, 42], 5],
+        INDIAN_OCEAN: [[10, 74], 4],
+        SOUTH_CHINA_SEA: [[14, 114], 5],
+        EUROPE: [[50, 12], 4]
+      };
+      if (views[milRegion]) map.flyTo(views[milRegion][0], views[milRegion][1], { duration: 0.7 });
+      renderMilAircraft();
+    });
+
+    // ================= CLOUDFLARE OUTAGES =================
+    function renderOutages(list) {
+      outageLayer.clearLayers();
+      const outages = Array.isArray(list) ? list : [];
+      let activeCount = 0;
+
+      outages.forEach(o => {
+        const code = (o.locations && o.locations[0]) ? o.locations[0].toUpperCase() : null;
+        const coords = code ? OUTAGE_COORDS[code] : null;
+        if (!coords) return;
+
+        const isActive = !o.endDate;
+        if (isActive) activeCount++;
+        const color = isActive ? "#a855f7" : "#64748b";
+
+        L.circleMarker(coords, {
+          radius: o.type === "NATIONWIDE" ? 10 : 6.5,
+          color,
+          fillColor: color,
+          fillOpacity: isActive ? 0.5 : 0.22,
+          weight: isActive ? 1.8 : 1
+        })
+        .bindPopup(`
+          <div style="font-family:monospace;font-size:11px;line-height:1.45;">
+            <b style="color:${color};">${isActive ? "ACTIVE" : "RESOLVED"} OUTAGE (${escapeHtml(code)})</b><br>
+            <b>TYPE:</b> ${escapeHtml(o.type)} | <b>CAUSE:</b> ${escapeHtml(o.cause)}<br>
+            ${o.scope ? `<b>SCOPE:</b> ${escapeHtml(o.scope)}<br>` : ""}
+            ${escapeHtml(o.description)}<br>
+            <b>START:</b> ${new Date(o.startDate).toUTCString()}<br>
+            ${o.linkedUrl ? `<a href="${escapeHtml(o.linkedUrl)}" target="_blank" rel="noopener" style="color:#38bdf8;">Cloudflare Radar ↗</a>` : ""}
+          </div>
+        `)
+        .addTo(outageLayer);
+      });
+
+      setStat("statOutages", activeCount);
+    }
+
+    async function loadInternetOutages() {
+      try {
+        const res = await fetch(`${API_URL}?mode=outages`, { redirect: "follow" });
+        const data = await res.json();
+        const outages = data.outages || [];
+        writeCache(CACHE_KEYS.outages, outages);
+        renderOutages(outages);
+      } catch (err) {
+        console.error("Outages load failed:", err);
+      }
+    }
+
+    // ================= USGS EARTHQUAKES =================
+    function renderEarthquakes(features) {
+      quakeLayer.clearLayers();
+      const list = Array.isArray(features) ? features : [];
+      setStat("statQuakes", list.length);
+
+      list.forEach(eq => {
+        const [lon, lat, depth] = eq.geometry.coordinates;
+        const { mag, place, time, url } = eq.properties;
+        const isMajor = mag >= 6.0;
+
+        L.circleMarker([lat, lon], {
+          radius: Math.max(4.5, mag * 2.0),
+          color: isMajor ? "#ff2a2a" : "#f59e0b",
+          fillColor: isMajor ? "#ff2a2a" : "#f59e0b",
+          fillOpacity: isMajor ? 0.5 : 0.32,
+          weight: isMajor ? 2 : 1.1,
+          className: isMajor ? "quake-major" : ""
+        })
+        .bindPopup(`
+          <div style="font-family:monospace;font-size:11px;line-height:1.45;">
+            <b style="color:${isMajor ? "#ff4d4d" : "#f59e0b"};">M${mag.toFixed(1)} EARTHQUAKE</b><br>
+            ${escapeHtml(place)}<br>
+            DEPTH: ${depth.toFixed(1)} km<br>
+            TIME: ${new Date(time).toUTCString()}<br>
+            <a href="${escapeHtml(url)}" target="_blank" rel="noopener" style="color:#38bdf8;">USGS Event Details ↗</a>
+          </div>
+        `)
+        .addTo(quakeLayer);
+      });
+    }
+
+    async function loadEarthquakes() {
+      try {
+        const res = await fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson");
+        const data = await res.json();
+        const features = data.features || [];
+        writeCache(CACHE_KEYS.quakes, features);
+        renderEarthquakes(features);
+      } catch (err) {
+        console.error("USGS load failed:", err);
+      }
+    }
+
+    // ================= CONFLICT ALERTS =================
+    function renderAlarms(list = currentAlerts) {
+      currentAlerts = Array.isArray(list) ? list : [];
+      setStat("statAlerts", currentAlerts.length);
+      alarmLayer.clearLayers();
+      if (!alarmsVisible) return;
+
+      const colorMap = { war: "#ef4444", civil: "#f97316", emergency: "#facc15", calamity: "#06b6d4" };
+
+      currentAlerts.forEach(z => {
+        const coords = z.coords || (z.country && COUNTRY_COORDS[z.country]);
+        if (!coords) return;
+
+        const hex = colorMap[z.type] || "#ef4444";
+        const icon = L.divIcon({
+          className: "",
+          iconSize: [20, 20],
+          iconAnchor: [10, 10],
+          html: `
+            <div class="alarm-marker alarm-${escapeHtml(z.type)}">
+              <div class="alarm-pulse"></div>
+              <div class="alarm-pulse delay"></div>
+              <div class="alarm-core" style="background:${hex};box-shadow:0 0 10px ${hex};"></div>
+            </div>`
+        });
+
+        const marker = L.marker(coords, { icon })
+          .bindTooltip(`<strong>[${escapeHtml(z.label)}] ${escapeHtml(z.name)}</strong><br>${escapeHtml(z.detail)}`, { direction: "top", offset: [0, -10] })
+          .addTo(alarmLayer);
+
+        if (z.url) {
+          marker.bindPopup(`
+            <div style="font-family:monospace;font-size:11px;line-height:1.45;max-width:240px;">
+              <b style="color:${hex};">[${escapeHtml(z.label)}] ${escapeHtml(z.name)}</b><br>
+              <span>${escapeHtml(z.detail)}</span><br>
+              <a href="${escapeHtml(z.url)}" target="_blank" rel="noopener" style="color:#38bdf8;">Read latest report ↗</a>
+            </div>
+          `);
+        }
+      });
+    }
+
+    async function loadLiveConflicts() {
+      try {
+        const res = await fetch(`${API_URL}?mode=conflicts`, { redirect: "follow" });
+        const data = await res.json();
+        const alerts = data.alerts || [];
+        if (alerts.length > 0) {
+          writeCache(CACHE_KEYS.alerts, alerts);
+          renderAlarms(alerts);
+        }
+      } catch (err) {
+        console.error("Live GDELT conflict fetch failed:", err);
+      }
+    }
+
+    function toggleAlarms() {
+      alarmsVisible = !alarmsVisible;
+      const btn = document.getElementById("toggleAlarmsBtn");
+      btn.classList.toggle("on-red", alarmsVisible);
+      renderAlarms();
+    }
+
+    // ================= STATIC LIVE MARKETS BAR (NIFTY 50, SENSEX, IN 10Y G-SEC — NO OPEN/CLOSE) =================
+    const TRACKED_MARKETS = [
+      { key: "NIFTY 50",     aliases: ["nifty", "nifty 50", "nsei", "^nsei"], isYield: false },
+      { key: "SENSEX",       aliases: ["sensex", "bse sensex", "bsesn", "^bsesn"], isYield: false },
+      { key: "IN 10Y G-SEC", aliases: ["gsec", "g-sec", "in10y", "india 10y", "10y gsec", "10y g-sec", "in 10y g-sec"], isYield: true }
+    ];
+
+    function normalizeMarketItem(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const name = String(raw.name || raw.symbol || raw.title || "").trim().toLowerCase();
+      const val = Number(raw.ltp ?? raw.price ?? raw.last ?? raw.yield ?? raw.value ?? raw.close);
+      if (!isFinite(val) || val <= 0) return null;
+
+      let pct = Number(raw.changePct ?? raw.pct ?? raw.percentChange);
+      if (!isFinite(pct) && raw.prevClose) {
+        const prev = Number(raw.prevClose);
+        if (isFinite(prev) && prev > 0) pct = ((val - prev) / prev) * 100;
+      }
+      if (!isFinite(pct)) pct = 0;
+
+      return { name, val, pct, source: raw.source || "" };
+    }
+
+    function renderMarkets(list, statusLabel = "LIVE") {
+      const bar = document.getElementById("marketsBar");
+      if (!bar) return;
+
+      const items = Array.isArray(list) ? list.map(normalizeMarketItem).filter(Boolean) : [];
+      let matchedAny = false;
+
+      TRACKED_MARKETS.forEach(def => {
+        const cell = bar.querySelector(`.mkt-cell[data-sym="${def.key}"]`);
+        if (!cell) return;
+        const priceEl = cell.querySelector(".mkt-price");
+        const deltaEl = cell.querySelector(".mkt-delta");
+
+        const hit = items.find(i => def.aliases.some(a => i.name.includes(a)));
+        if (!hit) {
+          priceEl.textContent = "--";
+          deltaEl.textContent = "--";
+          deltaEl.className = "mkt-delta mkt-flat";
+          return;
+        }
+        matchedAny = true;
+        priceEl.textContent = def.isYield
+          ? `${hit.val.toFixed(3)}%`
+          : hit.val.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        const sign = hit.pct > 0 ? "+" : "";
+        deltaEl.textContent = `${sign}${hit.pct.toFixed(2)}%`;
+        deltaEl.className = `mkt-delta ${hit.pct > 0 ? "mkt-up" : hit.pct < 0 ? "mkt-down" : "mkt-flat"}`;
+      });
+
+      const tag = document.getElementById("mktFeedTag");
+      if (tag) {
+        tag.textContent = matchedAny ? `FEED: ${statusLabel}` : "FEED: STANDBY";
+        tag.style.color = matchedAny ? (statusLabel === "LIVE" ? "#10b981" : "#f59e0b") : "var(--text-dim)";
+      }
+    }
+
+    async function loadLiveMarkets() {
+      try {
+        const res = await fetch(`${API_URL}?mode=markets`, { redirect: "follow" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.markets || []);
+        if (list.length > 0) {
+          writeCache(CACHE_KEYS.markets, list);
+          renderMarkets(list, "LIVE");
+        }
+      } catch {
+        // Silent fallback — cached or main-feed markets remain visible
+      }
+    }
+
+    // ================= CHOKEPOINTS & IMEC =================
     function renderChokepoints() {
       chokeLayer.clearLayers();
       if (!chokeVisible) {
@@ -1354,7 +1728,7 @@
           weight: 1.5,
           dashArray: "5, 5",
           fillColor: "#f59e0b",
-          fillOpacity: 0.14
+          fillOpacity: 0.12
         })
           .bindTooltip(`<strong>⚓ ${c.name}</strong><br>${c.detail}`, { direction: "top" })
           .addTo(chokeLayer);
@@ -1362,8 +1736,8 @@
 
       L.polyline(IMEC_ROUTE, {
         color: "#38bdf8",
-        weight: 2.5,
-        dashArray: "7, 7",
+        weight: 2.2,
+        dashArray: "6, 6",
         opacity: 0.9
       })
         .bindTooltip("<strong>IMEC Corridor</strong><br>India–Middle East–Europe Economic Corridor (Rail + Sea)", { sticky: true })
@@ -1387,29 +1761,15 @@
 
     function toggleChokepoints() {
       chokeVisible = !chokeVisible;
-      const btn = document.getElementById("toggleChokeBtn");
-      btn.textContent = chokeVisible ? "⚓ CHOKEPOINTS: ON" : "⚓ CHOKEPOINTS: OFF";
-      btn.classList.toggle("off", !chokeVisible);
+      document.getElementById("toggleChokeBtn").classList.toggle("on-amber", chokeVisible);
       renderChokepoints();
     }
 
-    window.addEventListener("resize", () => setTimeout(() => map.invalidateSize(), 150));
-    window.addEventListener("orientationchange", () => setTimeout(() => map.invalidateSize(), 250));
-
-    // === STATIC GEOJSON LAYER: Global Subsea Fiber Cables ===
-    const cablesLayer = L.layerGroup();
-    let cablesLoaded = false;
-    let cablesVisible = false;
-
+    // ================= SUBSEA CABLES =================
     async function toggleCables() {
       const btn = document.getElementById("cables-btn");
       cablesVisible = !cablesVisible;
-
-      if (btn) {
-        btn.textContent = cablesVisible ? "CABLES: ON" : "CABLES: OFF";
-        btn.style.borderColor = cablesVisible ? "#38bdf8" : "";
-        btn.style.color = cablesVisible ? "#38bdf8" : "";
-      }
+      btn.classList.toggle("on", cablesVisible);
 
       if (!cablesVisible) {
         map.removeLayer(cablesLayer);
@@ -1417,7 +1777,7 @@
       }
 
       if (!cablesLoaded) {
-        if (btn) btn.textContent = "CABLES: LOADING...";
+        btn.innerHTML = '<span class="ind"></span>CABLES...';
         try {
           const res = await fetch(`${API_URL}?mode=cables`);
           const data = await res.json();
@@ -1426,12 +1786,12 @@
           L.geoJSON(data.cables, {
             style: (feature) => ({
               color: (feature.properties && feature.properties.color) || "#38bdf8",
-              weight: 1.4,
+              weight: 1.3,
               opacity: 0.72
             }),
             onEachFeature: (feature, layer) => {
               const p = feature.properties || {};
-              const name = p.name || "Subsea Cable";
+              const name = escapeHtml(p.name || "Subsea Cable");
               const slug = p.id || "";
               const infoUrl = slug
                 ? `https://www.submarinecablemap.com/submarine-cable/${slug}`
@@ -1439,27 +1799,27 @@
 
               layer.bindTooltip(`<b>${name}</b>`, { sticky: true });
               layer.bindPopup(`
-                <div style="font-family:monospace;font-size:12px;line-height:1.45;min-width:190px;">
+                <div style="font-family:monospace;font-size:11px;line-height:1.45;min-width:190px;">
                   <b style="color:#38bdf8;">🌐 ${name}</b><br>
-                  <a href="${infoUrl}" target="_blank" style="color:#94a3b8;">View full specs on TeleGeography ↗</a>
+                  <a href="${infoUrl}" target="_blank" rel="noopener" style="color:#94a3b8;">TeleGeography specs ↗</a>
                 </div>
               `);
-              layer.on("mouseover", () => layer.setStyle({ weight: 3.2, opacity: 1 }));
-              layer.on("mouseout", () => layer.setStyle({ weight: 1.4, opacity: 0.72 }));
+              layer.on("mouseover", () => layer.setStyle({ weight: 3.0, opacity: 1 }));
+              layer.on("mouseout", () => layer.setStyle({ weight: 1.3, opacity: 0.72 }));
             }
           }).addTo(cablesLayer);
 
           L.geoJSON(data.landings, {
             pointToLayer: (feature, latlng) =>
               L.circleMarker(latlng, {
-                radius: 2.5,
-                color: "#0f172a",
-                weight: 0.8,
+                radius: 2.3,
+                color: "#05080f",
+                weight: 0.7,
                 fillColor: "#38bdf8",
                 fillOpacity: 0.85
               }),
             onEachFeature: (feature, layer) => {
-              const name = (feature.properties && feature.properties.name) || "Landing Station";
+              const name = escapeHtml((feature.properties && feature.properties.name) || "Landing Station");
               layer.bindTooltip(`Landing: ${name}`);
             }
           }).addTo(cablesLayer);
@@ -1467,62 +1827,22 @@
           cablesLoaded = true;
         } catch (err) {
           console.error("Failed to load subsea cables:", err);
-          if (btn) btn.textContent = "CABLES: ERR";
+          btn.innerHTML = '<span class="ind"></span>CABLES ERR';
+          btn.classList.remove("on");
           cablesVisible = false;
           return;
         }
-        if (btn) btn.textContent = "CABLES: ON";
+        btn.innerHTML = '<span class="ind"></span>CABLES';
       }
 
       cablesLayer.addTo(map);
     }
-  </script>
 
-  <!-- Floating Toggle Button -->
-  <button id="econ-toggle-btn" onclick="toggleEconCal()" title="Economic Calendar">
-    📅 ECON
-  </button>
-
-  <!-- Closeable Popup Card -->
-  <div id="econ-cal-popup" style="display:none;">
-    <div class="econ-cal-header">
-      <span>MACRO CALENDAR</span>
-      <button onclick="toggleEconCal()" aria-label="Close">✕</button>
-    </div>
-    <div class="econ-cal-body">
-      <div class="tradingview-widget-container" style="width:100%; height:100%;">
-        <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
-        {
-          "colorTheme": "dark",
-          "isTransparent": true,
-          "width": "100%",
-          "height": "280",
-          "locale": "en",
-          "importanceFilter": "1",
-          "countryFilter": "in,us,eu,gb,jp,cn"
-        }
-          </script>
-      </div>
-    </div>
-  </div>
-
-  <script>
-              // === LIVE LAYER: Major NOTAMs / Airspace Closures ===
-  
-    const notamsLayer = L.layerGroup();
-    let notamsLoaded = false;
-    let notamsVisible = false;
-
+    // ================= NOTAMS =================
     async function toggleNotams() {
       const btn = document.getElementById("notams-btn");
       notamsVisible = !notamsVisible;
-
-      if (btn) {
-        btn.textContent = notamsVisible ? "✈ NOTAMS: ON" : "✈ NOTAMS: OFF";
-        btn.style.borderColor = notamsVisible ? "#ef4444" : "";
-        btn.style.color = notamsVisible ? "#fca5a5" : "";
-      }
+      btn.classList.toggle("on-red", notamsVisible);
 
       if (!notamsVisible) {
         map.removeLayer(notamsLayer);
@@ -1530,7 +1850,7 @@
       }
 
       if (!notamsLoaded) {
-        if (btn) btn.textContent = "✈ NOTAMS: LOADING...";
+        btn.innerHTML = '<span class="ind"></span>NOTAMS...';
         try {
           const res = await fetch(`${API_URL}?mode=notams`, { redirect: "follow" });
           const data = await res.json();
@@ -1545,19 +1865,19 @@
 
             L.circle(n.coords, {
               radius: n.radius || 250000,
-              color: color,
-              weight: 1.8,
+              color,
+              weight: 1.6,
               dashArray: "6, 6",
               fillColor: color,
               fillOpacity: 0.14
             })
-              .bindTooltip(`<strong>✈ ${n.name}</strong><br>${n.type.toUpperCase()}`, { direction: "top" })
+              .bindTooltip(`<strong>✈ ${escapeHtml(n.name)}</strong><br>${escapeHtml((n.type || "").toUpperCase())}`, { direction: "top" })
               .bindPopup(`
-                <div style="font-family:monospace;font-size:12px;line-height:1.45;max-width:240px;">
-                  <b style="color:${color};">✈ ${n.name}</b><br>
-                  <b>Status:</b> ${n.type.toUpperCase()}${n.auto ? " (Auto-detected)" : ""}<br>
-                  <span>${n.reason}</span><br>
-                  ${n.url ? `<a href="${n.url}" target="_blank" style="color:#38bdf8;">Source ↗</a>` : ""}
+                <div style="font-family:monospace;font-size:11px;line-height:1.45;max-width:240px;">
+                  <b style="color:${color};">✈ ${escapeHtml(n.name)}</b><br>
+                  <b>STATUS:</b> ${escapeHtml((n.type || "").toUpperCase())}${n.auto ? " (Auto)" : ""}<br>
+                  <span>${escapeHtml(n.reason)}</span><br>
+                  ${n.url ? `<a href="${escapeHtml(n.url)}" target="_blank" rel="noopener" style="color:#38bdf8;">Source ↗</a>` : ""}
                 </div>
               `)
               .addTo(notamsLayer);
@@ -1566,17 +1886,433 @@
           notamsLoaded = true;
         } catch (err) {
           console.error("NOTAMs load failed:", err);
-          if (btn) btn.textContent = "✈ NOTAMS: ERR";
+          btn.innerHTML = '<span class="ind"></span>NOTAMS ERR';
+          btn.classList.remove("on-red");
           notamsVisible = false;
           return;
         }
-        if (btn) btn.textContent = "✈ NOTAMS: ON";
+        btn.innerHTML = '<span class="ind"></span>NOTAMS';
       }
 
       notamsLayer.addTo(map);
     }
 
-        </script>
+    // ================= LAZY-LOADED ECONOMIC CALENDAR =================
+    function toggleEconCal() {
+      const popup = document.getElementById("econ-cal-popup");
+      if (!popup) return;
+      const opening = (popup.style.display === "none" || popup.style.display === "");
+      popup.style.display = opening ? "block" : "none";
+
+      if (opening && !econCalLoaded) {
+        const body = document.getElementById("econCalBody");
+        const container = document.createElement("div");
+        container.className = "tradingview-widget-container";
+        container.style.width = "100%";
+        container.style.height = "100%";
+        const widgetDiv = document.createElement("div");
+        widgetDiv.className = "tradingview-widget-container__widget";
+        container.appendChild(widgetDiv);
+
+        const script = document.createElement("script");
+        script.type = "text/javascript";
+        script.src = "https://s3.tradingview.com/external-embedding/embed-widget-events.js";
+        script.async = true;
+        script.textContent = JSON.stringify({
+          colorTheme: "dark",
+          isTransparent: true,
+          width: "100%",
+          height: "286",
+          locale: "en",
+          importanceFilter: "1",
+          countryFilter: "in,us,eu,gb,jp,cn"
+        });
+        container.appendChild(script);
+        body.appendChild(container);
+        econCalLoaded = true;
+      }
+    }
+
+    // ================= INTELLIGENCE FEED LOGIC =================
+    function isIndiaArticle(a) {
+      const text = ((a.headline || "") + " " + (a.summary || "") + " " + ((a.countries || []).join(" "))).toLowerCase();
+      return INDIA_KEYWORDS.some(k => text.includes(k));
+    }
+
+    function articleAgeHours(a) {
+      const ts = new Date(a.publishedAt || a.importedAt).getTime();
+      if (isNaN(ts)) return Infinity;
+      return (Date.now() - ts) / 3600000;
+    }
+
+    function timeAgo(dateStr) {
+      const ts = new Date(dateStr).getTime();
+      if (isNaN(ts)) return { label: "", fresh: false };
+      const mins = Math.floor((Date.now() - ts) / 60000);
+      if (mins < 1) return { label: "NOW", fresh: true };
+      if (mins < 60) return { label: `${mins}m`, fresh: mins <= 120 };
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return { label: `${hrs}h`, fresh: hrs <= 2 };
+      return { label: `${Math.floor(hrs / 24)}d`, fresh: false };
+    }
+
+    function articleMatchesRegion(a, region) {
+      if (region === "ALL") return true;
+      const text = (
+        (a.headline || "") + " " +
+        (a.summary || "") + " " +
+        ((a.countries || []).join(" ")) + " " +
+        (a.source || "")
+      ).toLowerCase();
+      const kws = REGION_VIEWS[region]?.keywords || [];
+      return kws.some(k => text.includes(k));
+    }
+
+    function matchesFilters(a) {
+      const cat = document.getElementById("categoryFilter").value;
+      const conf = document.getElementById("confidenceFilter").value;
+      const query = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+
+      if (cat !== "ALL" && a.category !== cat) return false;
+      if (conf !== "ALL" && a.confidence !== conf) return false;
+      if (activeTimeHours > 0 && articleAgeHours(a) > activeTimeHours) return false;
+      if (!articleMatchesRegion(a, activeRegion)) return false;
+
+      if (query) {
+        const text = (
+          (a.headline || "") + " " +
+          (a.summary || "") + " " +
+          ((a.countries || []).join(" ")) + " " +
+          (a.source || "")
+        ).toLowerCase();
+        if (!text.includes(query)) return false;
+      }
+      return true;
+    }
+
+    function updateRegionCounts() {
+      const cat = document.getElementById("categoryFilter").value;
+      const conf = document.getElementById("confidenceFilter").value;
+      const base = allArticles.filter(a => {
+        if (cat !== "ALL" && a.category !== cat) return false;
+        if (conf !== "ALL" && a.confidence !== conf) return false;
+        if (activeTimeHours > 0 && articleAgeHours(a) > activeTimeHours) return false;
+        return true;
+      });
+
+      REGION_KEYS.forEach(region => {
+        const el = document.getElementById(`cnt-${region}`);
+        if (!el) return;
+        const count = region === "ALL"
+          ? base.length
+          : base.filter(a => articleMatchesRegion(a, region)).length;
+        el.textContent = count;
+      });
+    }
+
+    function selectRegion(region, btn) {
+      activeRegion = region;
+      selectedCountry = null;
+      document.querySelectorAll(".region-pill").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const view = REGION_VIEWS[region];
+      if (view) map.flyTo(view.center, view.zoom, { duration: 0.75 });
+      render();
+    }
+
+    function selectTimeWindow(hours, btn) {
+      activeTimeHours = hours;
+      document.querySelectorAll(".time-chip").forEach(c => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      render();
+    }
+
+    function clearCountryFilter() {
+      selectedCountry = null;
+      render();
+    }
+
+    function focusCountry(country) {
+      if (!country || !COUNTRY_COORDS[country]) return;
+      selectedCountry = country;
+      map.flyTo(COUNTRY_COORDS[country], 5, { duration: 0.7 });
+      render();
+    }
+
+    function resetView() {
+      selectedCountry = null;
+      activeRegion = "ALL";
+      activeTimeHours = 0;
+      document.getElementById("search-input").value = "";
+      document.querySelectorAll(".region-pill").forEach(p => p.classList.remove("active"));
+      const allBtn = document.querySelector('.region-pill[data-region="ALL"]');
+      if (allBtn) allBtn.classList.add("active");
+      document.querySelectorAll(".time-chip").forEach(c => c.classList.remove("active"));
+      const allTimeBtn = document.querySelector('.time-chip[data-hours="0"]');
+      if (allTimeBtn) allTimeBtn.classList.add("active");
+      map.flyTo([22, 78], 3, { duration: 0.75 });
+      render();
+    }
+
+    function copyBriefsSitrep() {
+      if (!currentDisplayed.length) {
+        showToast("NO BRIEFS TO COPY");
+        return;
+      }
+      const header = `KVZS//INTEL SITREP — ${selectedCountry || activeRegion} (${currentDisplayed.length} briefs)\n`;
+      const lines = currentDisplayed.slice(0, 25).map((a, i) =>
+        `${i + 1}. [${a.confidence || "N/A"} | ${a.tier || "-"}] ${a.headline}\n   Source: ${a.source} | ${a.url}`
+      );
+      navigator.clipboard.writeText(header + "\n" + lines.join("\n\n"))
+        .then(() => showToast(`COPIED ${Math.min(25, currentDisplayed.length)} BRIEFS`))
+        .catch(() => showToast("CLIPBOARD BLOCKED"));
+    }
+
+    function sortArticles(list) {
+      return [...list].sort((a, b) => {
+        const aIn = isIndiaArticle(a) ? 1 : 0;
+        const bIn = isIndiaArticle(b) ? 1 : 0;
+        if (bIn !== aIn) return bIn - aIn;
+        return new Date(b.publishedAt || b.importedAt) - new Date(a.publishedAt || a.importedAt);
+      });
+    }
+
+    function render() {
+      updateRegionCounts();
+      const filtered = allArticles.filter(matchesFilters);
+      setStat("statBriefs", allArticles.length);
+
+      // Update radar pins
+      const countryCounts = {};
+      filtered.forEach(a => {
+        const clist = Array.isArray(a.countries) ? a.countries : (typeof a.countries === "string" ? a.countries.split(",").map(s => s.trim()) : []);
+        clist.forEach(c => {
+          if (c !== "Not identified" && COUNTRY_COORDS[c]) {
+            countryCounts[c] = (countryCounts[c] || 0) + 1;
+          }
+        });
+      });
+
+      markerLayer.clearLayers();
+      Object.entries(countryCounts).forEach(([country, count]) => {
+        const isIndia = country === "India";
+        const isSelected = selectedCountry === country;
+        const size = Math.min(9 + count * 2.2, 22);
+        const color = isSelected ? "#f59e0b" : (isIndia ? "#38bdf8" : "#ef4444");
+
+        const icon = L.divIcon({
+          className: "",
+          iconSize: [size, size],
+          iconAnchor: [size / 2, size / 2],
+          html: `
+            <div class="radar-marker" style="width:${size}px;height:${size}px;color:${color};">
+              <div class="radar-ring"></div>
+              <div class="radar-core" style="background:${color};box-shadow:0 0 10px ${color};"></div>
+            </div>`
+        });
+
+        const marker = L.marker(COUNTRY_COORDS[country], { icon }).addTo(markerLayer);
+        marker.bindTooltip(`<b>${escapeHtml(country)}</b>: ${count} brief(s)`, { direction: "top" });
+        marker.on("click", () => {
+          selectedCountry = country;
+          render();
+        });
+      });
+
+      const displayed = selectedCountry
+        ? filtered.filter(a => {
+            const clist = Array.isArray(a.countries) ? a.countries : (typeof a.countries === "string" ? a.countries.split(",").map(s => s.trim()) : []);
+            return clist.includes(selectedCountry);
+          })
+        : filtered;
+      currentDisplayed = displayed;
+
+      document.getElementById("panelTitle").textContent = selectedCountry
+        ? `${selectedCountry.toUpperCase()} BRIEF`
+        : `${activeRegion} SITREP`;
+
+      const clearBtn = document.getElementById("clearCountryBtn");
+      if (clearBtn) {
+        clearBtn.style.display = selectedCountry ? "inline-flex" : "none";
+        clearBtn.textContent = selectedCountry ? `${selectedCountry.toUpperCase()} ×` : "×";
+      }
+
+      document.getElementById("articleCount").textContent = displayed.length;
+
+      const feedEl = document.getElementById("feed");
+      if (displayed.length === 0) {
+        feedEl.innerHTML = '<div class="empty-state">NO MATCHING INTELLIGENCE BRIEFS</div>';
+        return;
+      }
+
+      feedEl.innerHTML = displayed.map(a => {
+        const isInd = isIndiaArticle(a);
+        const catClass =
+          a.category === "Economics" ? "badge-eco" :
+          a.category === "Domestic" ? "badge-dom" :
+          a.category === "Entertainment" ? "badge-ent" :
+          "badge-geo";
+        const confClass = a.confidence === "High" ? "badge-high" : (a.confidence === "Medium" ? "badge-med" : "badge-low");
+        const rel = timeAgo(a.publishedAt || a.importedAt);
+        const countries = (a.countries || []).filter(c => c && c !== "Not identified");
+        const firstMappable = countries.find(c => COUNTRY_COORDS[c]);
+        const locLabel = countries.length ? escapeHtml(countries.join(", ")) : "GLOBAL";
+
+        return `
+          <article class="card ${isInd ? "is-india" : (a.confidence === "High" ? "is-high" : "")}">
+            <div class="card-meta">
+              <span class="badge ${isInd ? "badge-india" : "badge-global"}">${isInd ? "IND" : "GLB"}</span>
+              <span class="badge ${catClass}">${escapeHtml(a.category)}</span>
+              <span class="badge ${confClass}">${escapeHtml(a.confidence)}</span>
+              <span class="badge badge-tier">${escapeHtml(a.tier)}</span>
+              <span class="time-ago ${rel.fresh ? "fresh" : ""}">${rel.label}</span>
+            </div>
+            <h3><a href="${escapeHtml(a.url)}" target="_blank" rel="noopener">${escapeHtml(a.headline)}</a></h3>
+            <p>${escapeHtml(a.summary)}</p>
+            <div class="card-footer">
+              <span>${escapeHtml(a.source)}</span>
+              ${firstMappable
+                ? `<button class="card-loc-btn" onclick="focusCountry('${escapeHtml(firstMappable).replace(/'/g, "\\'")}')" title="Focus map on ${escapeHtml(firstMappable)}">⊕ ${locLabel}</button>`
+                : `<span>${locLabel}</span>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ================= DATA ORCHESTRATION =================
+    async function loadData() {
+      setSyncState("syncing", "SYNCING");
+      try {
+        const res = await fetch(API_URL, { redirect: "follow" });
+        const data = await res.json();
+
+        const rawArticles = Array.isArray(data) ? data : (data.articles || []);
+        allArticles = sortArticles(rawArticles);
+        writeCache(CACHE_KEYS.articles, allArticles);
+
+        if (data.markets && data.markets.length > 0) {
+          writeCache(CACHE_KEYS.markets, data.markets);
+          renderMarkets(data.markets, "LIVE");
+        }
+        if (data.alerts && data.alerts.length > 0) {
+          writeCache(CACHE_KEYS.alerts, data.alerts);
+          renderAlarms(data.alerts);
+        }
+
+        lastSyncTs = Date.now();
+        render();
+        setSyncState("live", "LIVE");
+      } catch (err) {
+        console.error("Feed sync failed:", err);
+        if (allArticles.length === 0) {
+          document.getElementById("feed").innerHTML =
+            '<div class="empty-state">FEED UNREACHABLE — CHECK WEB APP DEPLOYMENT ("ANYONE")</div>';
+        }
+        setSyncState("error", "OFFLINE");
+      }
+    }
+
+    async function forceRefreshAll() {
+      showToast("REFRESHING ALL FEEDS...");
+      await Promise.allSettled([
+        loadData(),
+        loadLiveMarkets(),
+        loadMilAircraft(),
+        loadInternetOutages(),
+        loadEarthquakes(),
+        loadLiveConflicts()
+      ]);
+      showToast("ALL LAYERS SYNCED");
+    }
+
+    function hydrateFromCache() {
+      const a = readCache(CACHE_KEYS.articles);
+      if (a && Array.isArray(a.data) && a.data.length) {
+        allArticles = a.data;
+        lastSyncTs = a.ts;
+        render();
+        setSyncState("live", "CACHED");
+      }
+      const m = readCache(CACHE_KEYS.markets);
+      if (m && Array.isArray(m.data) && m.data.length) {
+        renderMarkets(m.data, "CACHED");
+      }
+      const al = readCache(CACHE_KEYS.alerts);
+      if (al && Array.isArray(al.data) && al.data.length) {
+        renderAlarms(al.data);
+      }
+      const mil = readCache(CACHE_KEYS.mil);
+      if (mil && Array.isArray(mil.data)) {
+        cachedMilAircraft = mil.data;
+        renderMilAircraft();
+      }
+      const out = readCache(CACHE_KEYS.outages);
+      if (out && Array.isArray(out.data)) {
+        renderOutages(out.data);
+      }
+      const q = readCache(CACHE_KEYS.quakes);
+      if (q && Array.isArray(q.data)) {
+        renderEarthquakes(q.data);
+      }
+    }
+
+    // ================= KEYBOARD SHORTCUTS =================
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      const inInput = tag === "input" || tag === "textarea" || tag === "select";
+
+      if (e.key === "Escape") {
+        if (inInput) e.target.blur();
+        const cal = document.getElementById("econ-cal-popup");
+        if (cal && cal.style.display === "block") cal.style.display = "none";
+        if (selectedCountry) clearCountryFilter();
+        return;
+      }
+      if (inInput) return;
+
+      if (e.key === "/") {
+        e.preventDefault();
+        document.getElementById("search-input")?.focus();
+      } else if (e.key.toLowerCase() === "r") {
+        forceRefreshAll();
+      } else if (e.key.toLowerCase() === "m") {
+        toggleBasemap();
+      } else if (e.key.toLowerCase() === "e") {
+        toggleEconCal();
+      } else if (e.key >= "1" && e.key <= "7") {
+        const idx = Number(e.key) - 1;
+        const region = REGION_KEYS[idx];
+        const btn = document.querySelector(`.region-pill[data-region="${region}"]`);
+        if (region && btn) selectRegion(region, btn);
+      }
+    });
+
+    // ================= LISTENERS & BOOT =================
+    document.getElementById("categoryFilter").addEventListener("change", render);
+    document.getElementById("confidenceFilter").addEventListener("change", render);
+    window.addEventListener("resize", () => setTimeout(() => map.invalidateSize(), 150));
+    window.addEventListener("orientationchange", () => setTimeout(() => map.invalidateSize(), 250));
+
+    // 1. Instant cached render (stale-while-revalidate)
+    hydrateFromCache();
+
+    // 2. Parallel background refresh (independent so one slow/blocked endpoint never stalls others)
+    loadData();
+    loadLiveMarkets();
+    loadMilAircraft();
+    loadInternetOutages();
+    loadEarthquakes();
+    loadLiveConflicts();
+
+    // 3. Steady ops polling intervals
+    setInterval(loadLiveMarkets,     60 * 1000);      // 1 min markets check
+    setInterval(loadMilAircraft,     3 * 60 * 1000);  // 3 min ADS-B
+    setInterval(loadEarthquakes,     5 * 60 * 1000);  // 5 min USGS
+    setInterval(loadInternetOutages, 10 * 60 * 1000); // 10 min Cloudflare
+    setInterval(loadLiveConflicts,   10 * 60 * 1000); // 10 min GDELT
+    setInterval(loadData,            10 * 60 * 1000); // 10 min Sheets briefs
+  </script>
 </body>
 </html>
-
